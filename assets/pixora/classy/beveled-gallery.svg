@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  
+  <polygon points="0,0 400,0 380,20 20,20" fill="#F4F7F9" />
+  <polygon points="400,0 400,400 380,380 380,20" fill="#E6ECF0" />
+  <polygon points="400,400 0,400 20,380 380,380" fill="#DCE3E8" />
+  <polygon points="0,400 0,0 20,20 20,380" fill="#EEF3F6" />
+
+  
+  <polygon points="20,20 380,20 364,36 36,36" fill="#C4CCD2" />
+  <polygon points="380,20 380,380 364,364 364,36" fill="#B5BFC6" />
+  <polygon points="380,380 20,380 36,364 364,364" fill="#CFD6DC" />
+  <polygon points="20,380 20,20 36,36 36,364" fill="#D5DCE2" />
+
+  
+  <polygon points="36,36 364,36 342,58 58,58" fill="#F7FAFC" />
+  <polygon points="364,36 364,364 342,342 342,58" fill="#EBF0F4" />
+  <polygon points="364,364 36,364 58,342 342,342" fill="#E2E8ED" />
+  <polygon points="36,364 36,36 58,58 58,342" fill="#F0F5F8" />
+
+  
+  <polygon points="58,58 342,58 322,78 78,78" fill="#BAC2C9" />
+  <polygon points="342,58 342,342 322,322 322,78" fill="#F9FBFD" />
+  <polygon points="342,342 58,342 78,322 322,322" fill="#FFFFFF" />
+  <polygon points="58,342 58,58 78,78 78,322" fill="#C5CDD4" />
+
+  
+  <g stroke="#AEB7BF" stroke-width="0.8">
+    <line x1="0" y1="0" x2="78" y2="78" />
+    <line x1="400" y1="0" x2="322" y2="78" />
+    <line x1="0" y1="400" x2="78" y2="322" />
+    <line x1="400" y1="400" x2="322" y2="322" />
+  </g>
+
+  
+  <rect x="78" y="78" width="244" height="244" fill="#2A2B2E" />
+</svg>

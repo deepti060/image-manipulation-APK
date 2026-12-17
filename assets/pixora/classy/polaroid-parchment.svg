@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    
+    <radialGradient id="aged-paper" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#F6EDE0" />
+      <stop offset="68%" stop-color="#E2CCB0" />
+      <stop offset="100%" stop-color="#C5A783" />
+    </radialGradient>
+
+    
+    <filter id="white-frame-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5E462C" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  
+  <rect width="400" height="400" fill="url(#aged-paper)" />
+
+  
+  <rect x="42" y="42" width="316" height="316" fill="#FFFFFF" filter="url(#white-frame-shadow)" />
+
+  
+  <rect x="78" y="78" width="244" height="244" fill="#2A2B2E" />
+</svg>

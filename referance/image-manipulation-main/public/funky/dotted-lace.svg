@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <g id="scallop-side">
+      
+      
+      <circle cx="96" cy="96" r="68" fill="#FFFFFF" />
+      
+      <circle cx="176" cy="84" r="46" fill="#FFFFFF" />
+      <circle cx="246" cy="96" r="44" fill="#FFFFFF" />
+      <circle cx="312" cy="116" r="42" fill="#FFFFFF" />
+      
+      <circle cx="394" cy="114" r="44" fill="#FFFFFF" />
+      <circle cx="464" cy="96" r="46" fill="#FFFFFF" />
+      <circle cx="536" cy="96" r="46" fill="#FFFFFF" />
+      <circle cx="606" cy="114" r="44" fill="#FFFFFF" />
+      
+      <circle cx="688" cy="116" r="42" fill="#FFFFFF" />
+      <circle cx="754" cy="96" r="44" fill="#FFFFFF" />
+      <circle cx="824" cy="84" r="46" fill="#FFFFFF" />
+    </g>
+
+    
+    <g id="eyelet-side">
+      
+      <circle cx="98" cy="98" r="15" />
+      
+      <circle cx="136" cy="91" r="15" />
+      <circle cx="175" cy="91" r="15" />
+      <circle cx="215" cy="96" r="15" />
+      <circle cx="254" cy="105" r="15" />
+      <circle cx="292" cy="116" r="15" />
+      <circle cx="329" cy="130" r="15" />
+      
+      <circle cx="360" cy="154" r="15" />
+      
+      <circle cx="390" cy="130" r="15" />
+      <circle cx="425" cy="110" r="15" />
+      <circle cx="462" cy="100" r="15" />
+      <circle cx="500" cy="98" r="15" />
+      <circle cx="538" cy="100" r="15" />
+      <circle cx="575" cy="110" r="15" />
+      <circle cx="610" cy="130" r="15" />
+      
+      <circle cx="640" cy="154" r="15" />
+      
+      <circle cx="671" cy="130" r="15" />
+      <circle cx="708" cy="116" r="15" />
+      <circle cx="746" cy="105" r="15" />
+      <circle cx="785" cy="96" r="15" />
+      <circle cx="825" cy="91" r="15" />
+      <circle cx="864" cy="91" r="15" />
+    </g>
+
+    
+    <mask id="lace-frame-mask">
+      
+      <rect x="100" y="100" width="800" height="800" fill="white" />
+      <use href="#scallop-side" />
+      <use href="#scallop-side" transform="rotate(90 500 500)" />
+      <use href="#scallop-side" transform="rotate(180 500 500)" />
+      <use href="#scallop-side" transform="rotate(270 500 500)" />
+
+      
+      <g fill="black">
+        <use href="#eyelet-side" />
+        <use href="#eyelet-side" transform="rotate(90 500 500)" />
+        <use href="#eyelet-side" transform="rotate(180 500 500)" />
+        <use href="#eyelet-side" transform="rotate(270 500 500)" />
+        
+        <rect x="224" y="224" width="552" height="552" />
+      </g>
+    </mask>
+
+    
+    <filter id="inner-bevel" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="1000" fill="#000000" />
+
+  
+  <rect x="224" y="224" width="552" height="552" fill="#323438" />
+
+  
+  <rect x="224" y="224" width="552" height="552" fill="none" stroke="#1E2022" stroke-width="6" filter="url(#inner-bevel)" />
+
+  
+  <rect x="0" y="0" width="1000" height="1000" fill="#FFFFFF" mask="url(#lace-frame-mask)" />
+</svg>

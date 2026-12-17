@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    
+    <radialGradient id="parchment-bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#F7EFE2" />
+      <stop offset="70%" stop-color="#E5D1B8" />
+      <stop offset="100%" stop-color="#C7AC8C" />
+    </radialGradient>
+
+    
+    <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#3A2818" flood-opacity="0.35" />
+    </filter>
+
+    
+    <g id="leather-corner">
+      <path d="M 42,46 Q 42,42 46,42 L 166,42 Q 174,42 170,49 L 146,76 Q 142,80 135,80 L 84,80 Q 80,80 80,84 L 80,135 Q 80,142 76,146 L 49,170 Q 42,174 42,166 Z" fill="#322625" />
+      
+      <path d="M 48,48 L 160,48 L 139,72 L 72,72 L 72,139 L 48,160 Z" fill="none" stroke="#4D3D3B" stroke-width="1.5" />
+    </g>
+  </defs>
+
+  
+  <rect width="400" height="400" fill="url(#parchment-bg)" />
+
+  
+  <rect x="46" y="46" width="308" height="308" rx="4" fill="#FAF6EE" filter="url(#card-shadow)" />
+
+  
+  <rect x="92" y="92" width="216" height="216" fill="#2A2B2E" />
+
+  
+  <use href="#leather-corner" />
+  <use href="#leather-corner" transform="rotate(90 200 200)" />
+  <use href="#leather-corner" transform="rotate(180 200 200)" />
+  <use href="#leather-corner" transform="rotate(270 200 200)" />
+</svg>

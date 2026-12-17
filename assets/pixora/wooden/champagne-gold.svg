@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <pattern id="carved-amber-rim" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#9E5623" />
+      <circle cx="12" cy="12" r="9" fill="#D98B45" />
+      <path d="M 6,12 Q 12,4 18,12 Q 12,20 6,12 Z" fill="#FCE0B3" />
+      <circle cx="12" cy="12" r="3" fill="#783B12" />
+    </pattern>
+
+    
+    <linearGradient id="champagne-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE8C7" />
+      <stop offset="45%" stop-color="#EBC38E" />
+      <stop offset="80%" stop-color="#F7DCBA" />
+      <stop offset="100%" stop-color="#C99357" />
+    </linearGradient>
+
+    <mask id="champagne-frame-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="116" y="116" width="768" height="768" fill="black" />
+    </mask>
+  </defs>
+
+  <g mask="url(#champagne-frame-mask)">
+    
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#carved-amber-rim)" />
+
+    
+    <rect x="44" y="44" width="912" height="912" fill="none" stroke="#854519" stroke-width="6" />
+    <rect x="56" y="56" width="888" height="888" fill="none" stroke="#E6AE6C" stroke-width="18" />
+    <rect x="66" y="66" width="868" height="868" fill="none" stroke="#9C5726" stroke-width="4" />
+
+    
+    <rect x="92" y="92" width="816" height="816" fill="none" stroke="url(#champagne-bevel)" stroke-width="48" />
+
+    
+    <g stroke="#B87E42" stroke-width="2" opacity="0.55">
+      <line x1="68" y1="68" x2="116" y2="116" />
+      <line x1="932" y1="68" x2="884" y2="116" />
+      <line x1="932" y1="932" x2="884" y2="884" />
+      <line x1="68" y1="932" x2="116" y2="884" />
+    </g>
+
+    
+    <rect x="116" y="116" width="768" height="768" fill="none" stroke="#6E3A16" stroke-width="5" />
+  </g>
+
+  
+  <rect x="116" y="116" width="768" height="768" fill="#323438" />
+</svg>

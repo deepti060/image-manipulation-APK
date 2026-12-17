@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <pattern id="diagonal-stripes" width="240" height="240" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect x="0" y="0" width="30" height="240" fill="#899E6F" />
+      <rect x="30" y="0" width="30" height="240" fill="#C9C9A9" />
+      <rect x="60" y="0" width="30" height="240" fill="#EAE6D7" />
+      <rect x="90" y="0" width="30" height="240" fill="#F1ADA6" />
+      <rect x="120" y="0" width="30" height="240" fill="#F2ACA6" />
+      <rect x="150" y="0" width="30" height="240" fill="#C85A53" />
+      <rect x="180" y="0" width="30" height="240" fill="#E3D7C1" />
+      <rect x="210" y="0" width="30" height="240" fill="#F2B8B0" />
+    </pattern>
+
+    
+    <mask id="frame-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="100" y="100" width="800" height="800" fill="black" />
+    </mask>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="1000" fill="url(#diagonal-stripes)" mask="url(#frame-mask)" />
+
+  
+  <rect x="100" y="100" width="800" height="800" fill="#323438" />
+</svg>

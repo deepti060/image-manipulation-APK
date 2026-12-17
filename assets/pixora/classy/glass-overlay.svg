@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    
+    <linearGradient id="sky-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4EFFA" />
+      <stop offset="50%" stop-color="#F0F6FC" />
+      <stop offset="100%" stop-color="#DFECFA" />
+    </linearGradient>
+
+    
+    <filter id="glass-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#8CA8C8" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  
+  <rect width="400" height="400" fill="url(#sky-bg)" />
+
+  
+  <rect x="34" y="34" width="332" height="332" fill="#FFFFFF" filter="url(#glass-shadow)" />
+
+  
+  <rect x="59" y="59" width="282" height="282" fill="#2A2B2E" />
+
+  
+  
+  <polygon points="0,0 165,0 0,165" fill="#FFFFFF" opacity="0.32" />
+  <polygon points="34,34 132,34 34,132" fill="#E3EFFB" opacity="0.45" />
+
+  
+  <polygon points="400,400 245,400 400,245" fill="#FFFFFF" opacity="0.35" />
+  <polygon points="366,366 276,366 366,276" fill="#E3EFFB" opacity="0.45" />
+</svg>

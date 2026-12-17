@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    
+    <pattern id="wood-grain" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#7B431E" />
+      <path d="M 0,3 Q 6,2 12,3 M 0,9 Q 6,10 12,9" stroke="#6B3817" stroke-width="1" fill="none" opacity="0.6" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="400" height="400" fill="url(#wood-grain)" />
+  
+  
+  <line x1="0" y1="0" x2="36" y2="36" stroke="#5A2E11" stroke-width="1.5" opacity="0.5" />
+  <line x1="400" y1="0" x2="364" y2="36" stroke="#5A2E11" stroke-width="1.5" opacity="0.5" />
+  <line x1="0" y1="400" x2="36" y2="364" stroke="#5A2E11" stroke-width="1.5" opacity="0.5" />
+  <line x1="400" y1="400" x2="364" y2="364" stroke="#5A2E11" stroke-width="1.5" opacity="0.5" />
+
+  
+  <rect x="34" y="34" width="332" height="332" fill="#4D270E" />
+  <rect x="36" y="36" width="328" height="328" fill="#E8D8BE" />
+  <rect x="40" y="40" width="320" height="320" fill="#C4AD8B" />
+  <rect x="43" y="43" width="314" height="314" fill="#F2E6D2" />
+
+  
+  <rect x="46" y="46" width="308" height="308" fill="#2A2B2E" />
+</svg>

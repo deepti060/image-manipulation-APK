@@ -1,0 +1,70 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="196" height="196" viewBox="0 0 196 196">
+
+  <defs>
+    <!-- Blue textured background -->
+    <pattern id="texture" width="24" height="24"
+             patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="6" r="1.5" fill="#a9c1d1" opacity=".45"/>
+      <circle cx="18" cy="17" r="1.2" fill="#d2e0e9" opacity=".35"/>
+    </pattern>
+
+    <!-- Scalloped white lace shape -->
+    <g id="lace">
+      <circle cx="98" cy="98" r="65"/>
+      <g>
+        <circle cx="98" cy="32" r="17"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(22.5 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(45 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(67.5 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(90 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(112.5 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(135 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(157.5 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(180 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(202.5 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(225 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(247.5 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(270 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(292.5 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(315 98 98)"/>
+        <circle cx="98" cy="32" r="17" transform="rotate(337.5 98 98)"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="196" height="196" fill="#7299b5"/>
+  <rect width="196" height="196" fill="url(#texture)"/>
+
+  <!-- Outer shadow -->
+  <use href="#lace" fill="#405c70" opacity=".35"
+       transform="translate(0 2)"/>
+
+  <!-- White lace -->
+  <use href="#lace" fill="#fffefa"/>
+
+  <!-- Outer decorative dotted border -->
+  <circle cx="98" cy="98" r="78"
+          fill="none" stroke="#53636a"
+          stroke-width="2.5"
+          stroke-dasharray="1 4"/>
+
+  <!-- Inner lace stitching -->
+  <circle cx="98" cy="98" r="70"
+          fill="none" stroke="#53636a"
+          stroke-width="2.5"
+          stroke-dasharray="1 4"/>
+
+  <!-- Small decorative dots -->
+  <circle cx="98" cy="20" r="1.5" fill="#52636a"/>
+  <circle cx="98" cy="176" r="1.5" fill="#52636a"/>
+  <circle cx="20" cy="98" r="1.5" fill="#52636a"/>
+  <circle cx="176" cy="98" r="1.5" fill="#52636a"/>
+
+  <!-- Center dark rounded square -->
+  <rect x="46" y="45" width="104" height="106"
+        rx="13" ry="13" fill="#303033"/>
+
+</svg>

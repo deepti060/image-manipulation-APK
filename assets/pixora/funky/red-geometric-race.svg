@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <g id="x-stitch">
+      <rect x="0" y="0" width="9" height="9" />
+      <rect x="16" y="0" width="9" height="9" />
+      <rect x="8" y="8" width="9" height="9" />
+      <rect x="0" y="16" width="9" height="9" />
+      <rect x="16" y="16" width="9" height="9" />
+    </g>
+
+    
+    <g id="border-motif">
+      
+      <use href="#x-stitch" x="0" y="0" /><use href="#x-stitch" x="25" y="0" />
+      <use href="#x-stitch" x="50" y="0" /><use href="#x-stitch" x="75" y="0" />
+      <use href="#x-stitch" x="100" y="0" /><use href="#x-stitch" x="125" y="0" />
+      <use href="#x-stitch" x="150" y="0" /><use href="#x-stitch" x="175" y="0" />
+      <use href="#x-stitch" x="200" y="0" /><use href="#x-stitch" x="225" y="0" />
+      
+      <use href="#x-stitch" x="0" y="25" /><use href="#x-stitch" x="25" y="25" />
+      <use href="#x-stitch" x="50" y="25" /><use href="#x-stitch" x="75" y="25" />
+      <use href="#x-stitch" x="100" y="25" /><use href="#x-stitch" x="125" y="25" />
+      <use href="#x-stitch" x="150" y="25" /><use href="#x-stitch" x="175" y="25" />
+      <use href="#x-stitch" x="200" y="25" /><use href="#x-stitch" x="225" y="25" />
+      
+      <use href="#x-stitch" x="50" y="50" /><use href="#x-stitch" x="75" y="50" />
+      <use href="#x-stitch" x="100" y="50" /><use href="#x-stitch" x="125" y="50" />
+      <use href="#x-stitch" x="150" y="50" /><use href="#x-stitch" x="175" y="50" />
+      
+      <use href="#x-stitch" x="50" y="75" /><use href="#x-stitch" x="75" y="75" />
+      <use href="#x-stitch" x="100" y="75" /><use href="#x-stitch" x="125" y="75" />
+      <use href="#x-stitch" x="150" y="75" /><use href="#x-stitch" x="175" y="75" />
+      
+      <use href="#x-stitch" x="100" y="100" /><use href="#x-stitch" x="125" y="100" />
+      
+      <use href="#x-stitch" x="100" y="125" /><use href="#x-stitch" x="125" y="125" />
+    </g>
+
+    
+    <g id="side-border">
+      <use href="#border-motif" x="125" y="20" />
+      <use href="#border-motif" x="375" y="20" />
+      <use href="#border-motif" x="625" y="20" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="1000" fill="#FFFFFF" />
+
+  
+  <g fill="#C62B22">
+    <use href="#side-border" />
+    <use href="#side-border" transform="rotate(90 500 500)" />
+    <use href="#side-border" transform="rotate(180 500 500)" />
+    <use href="#side-border" transform="rotate(270 500 500)" />
+  </g>
+
+  
+  <rect x="182" y="182" width="636" height="636" fill="#323438" />
+</svg>

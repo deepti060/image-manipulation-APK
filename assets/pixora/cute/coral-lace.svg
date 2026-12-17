@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <g id="lace-rosette">
+      
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="4 4" />
+      <circle cx="0" cy="0" r="19" fill="#FFFFFF" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="2" />
+      
+      <g fill="#FFFFFF" fill-opacity="0.75">
+        <ellipse cx="0" cy="-9" rx="4.5" ry="7" transform="rotate(0)" />
+        <ellipse cx="0" cy="-9" rx="4.5" ry="7" transform="rotate(60)" />
+        <ellipse cx="0" cy="-9" rx="4.5" ry="7" transform="rotate(120)" />
+        <ellipse cx="0" cy="-9" rx="4.5" ry="7" transform="rotate(180)" />
+        <ellipse cx="0" cy="-9" rx="4.5" ry="7" transform="rotate(240)" />
+        <ellipse cx="0" cy="-9" rx="4.5" ry="7" transform="rotate(300)" />
+      </g>
+      <circle cx="0" cy="0" r="4.5" fill="#E37C7C" stroke="#FFFFFF" stroke-width="2" />
+    </g>
+
+    
+    <g id="lace-bridge">
+      <path d="M -38,10 Q 0,-14 38,10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+      <path d="M -32,16 Q 0,-4 32,16" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 3" />
+      <circle cx="0" cy="-4" r="5" fill="#FFFFFF" />
+      <circle cx="-18" cy="2" r="3.5" fill="#FFFFFF" />
+      <circle cx="18" cy="2" r="3.5" fill="#FFFFFF" />
+    </g>
+
+    
+    <g id="lace-side">
+      
+      <path d="M 88,128
+               C 118,52 246,48 292,104
+               C 338,48 456,48 500,104
+               C 544,48 662,48 708,104
+               C 754,48 882,52 912,128" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="2 9" stroke-linecap="round" />
+
+      <path d="M 94,132
+               C 122,58 246,54 292,108
+               C 338,54 456,54 500,108
+               C 544,54 662,54 708,108
+               C 754,54 878,58 906,132" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.85" />
+
+      
+      <path d="M 118,154
+               C 142,84 246,82 292,134
+               C 338,82 456,82 500,134
+               C 544,82 662,82 708,134
+               C 754,82 858,84 882,154" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.9" />
+
+      
+      <use href="#lace-rosette" transform="translate(106, 106) scale(0.95)" />
+      <use href="#lace-rosette" transform="translate(192, 66) scale(1.05)" />
+      <use href="#lace-rosette" transform="translate(292, 92) scale(0.85)" />
+      <use href="#lace-rosette" transform="translate(396, 66) scale(1.05)" />
+      <use href="#lace-rosette" transform="translate(500, 92) scale(0.85)" />
+      <use href="#lace-rosette" transform="translate(604, 66) scale(1.05)" />
+      <use href="#lace-rosette" transform="translate(708, 92) scale(0.85)" />
+      <use href="#lace-rosette" transform="translate(808, 66) scale(1.05)" />
+
+      
+      <use href="#lace-bridge" transform="translate(148, 80) rotate(-24) scale(0.8)" />
+      <use href="#lace-bridge" transform="translate(244, 74) rotate(18) scale(0.8)" />
+      <use href="#lace-bridge" transform="translate(344, 74) rotate(-18) scale(0.8)" />
+      <use href="#lace-bridge" transform="translate(448, 74) rotate(18) scale(0.8)" />
+      <use href="#lace-bridge" transform="translate(552, 74) rotate(-18) scale(0.8)" />
+      <use href="#lace-bridge" transform="translate(656, 74) rotate(18) scale(0.8)" />
+      <use href="#lace-bridge" transform="translate(756, 74) rotate(-18) scale(0.8)" />
+      <use href="#lace-bridge" transform="translate(852, 80) rotate(24) scale(0.8)" />
+    </g>
+
+    
+    <path id="scallop-window-path" d="M 118,154
+             C 142,84 246,82 292,134
+             C 338,82 456,82 500,134
+             C 544,82 662,82 708,134
+             C 754,82 858,84 882,154
+             C 918,180 918,246 866,292
+             C 918,338 918,456 866,500
+             C 918,544 918,662 866,708
+             C 918,754 918,820 882,846
+             C 858,916 754,918 708,866
+             C 662,918 544,918 500,866
+             C 456,918 338,918 292,866
+             C 246,918 142,916 118,846
+             C 82,820 82,754 134,708
+             C 82,662 82,544 134,500
+             C 82,456 82,338 134,292
+             C 82,246 82,180 118,154 Z" />
+
+    
+    <mask id="coral-lace-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <use href="#scallop-window-path" fill="black" />
+    </mask>
+  </defs>
+
+  
+  <g mask="url(#coral-lace-mask)">
+    
+    <rect x="0" y="0" width="1000" height="1000" fill="#E37C7C" />
+
+    
+    <use href="#scallop-window-path" fill="none" stroke="#F0A5A5" stroke-width="96" stroke-linejoin="round" />
+
+    
+    <use href="#lace-side" />
+    <use href="#lace-side" transform="rotate(90 500 500)" />
+    <use href="#lace-side" transform="rotate(180 500 500)" />
+    <use href="#lace-side" transform="rotate(270 500 500)" />
+  </g>
+
+  
+  <use href="#scallop-window-path" fill="#323438" />
+</svg>

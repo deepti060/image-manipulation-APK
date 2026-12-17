@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <pattern id="cherry-grain" width="240" height="120" patternUnits="userSpaceOnUse">
+      <rect width="240" height="120" fill="#B84B27" />
+      <path d="M 0,18 Q 70,12 140,20 T 240,16" fill="none" stroke="#8C3114" stroke-width="3" opacity="0.45" />
+      <path d="M 0,42 Q 90,48 180,38 T 240,44" fill="none" stroke="#D1643D" stroke-width="3.5" opacity="0.4" />
+      <path d="M 0,74 Q 80,68 170,78 T 240,72" fill="none" stroke="#852C10" stroke-width="2.5" opacity="0.45" />
+      <path d="M 0,102 Q 100,108 190,98 T 240,104" fill="none" stroke="#CC5E37" stroke-width="3" opacity="0.4" />
+    </pattern>
+
+    
+    <linearGradient id="cherry-shade-top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5E1D09" stop-opacity="0.65" />
+      <stop offset="22%" stop-color="#E67A50" stop-opacity="0.35" />
+      <stop offset="78%" stop-color="#9E3716" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#4A1506" stop-opacity="0.7" />
+    </linearGradient>
+
+    <linearGradient id="cherry-shade-bottom" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#541807" stop-opacity="0.7" />
+      <stop offset="30%" stop-color="#8F2E10" stop-opacity="0.4" />
+      <stop offset="85%" stop-color="#D4633B" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#451204" stop-opacity="0.75" />
+    </linearGradient>
+
+    <linearGradient id="cherry-shade-side" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5E1D09" stop-opacity="0.6" />
+      <stop offset="28%" stop-color="#E3764D" stop-opacity="0.3" />
+      <stop offset="82%" stop-color="#963213" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#4A1506" stop-opacity="0.7" />
+    </linearGradient>
+
+    <mask id="cherry-frame-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="130" y="130" width="740" height="740" fill="black" />
+    </mask>
+  </defs>
+
+  <g mask="url(#cherry-frame-mask)">
+    
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#cherry-grain)" />
+
+    
+    <polygon points="0,0 1000,0 870,130 130,130" fill="url(#cherry-shade-top)" />
+    <polygon points="1000,1000 0,1000 130,870 870,870" fill="url(#cherry-shade-bottom)" />
+    <polygon points="0,1000 0,0 130,130 130,870" fill="url(#cherry-shade-side)" />
+    <polygon points="1000,0 1000,1000 870,870 870,130" fill="url(#cherry-shade-side)" />
+
+    
+    <g stroke="#591B08" stroke-width="3" opacity="0.65">
+      <line x1="0" y1="0" x2="130" y2="130" />
+      <line x1="1000" y1="0" x2="870" y2="130" />
+      <line x1="1000" y1="1000" x2="870" y2="870" />
+      <line x1="0" y1="1000" x2="130" y2="870" />
+    </g>
+
+    
+    <rect x="130" y="130" width="740" height="740" fill="none" stroke="#3D1004" stroke-width="6" />
+  </g>
+
+  
+  <rect x="130" y="130" width="740" height="740" fill="#323438" />
+</svg>

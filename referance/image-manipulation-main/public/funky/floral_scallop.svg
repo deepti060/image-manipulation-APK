@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <path id="corner-teardrop" d="M 0,0 C -8,-14 -8,-28 0,-36 C 8,-28 8,-14 0,0 Z" fill="#F2D7A8" stroke="#68492A" stroke-width="3" />
+
+    
+    <g id="scallop-edge-stroke">
+      <path d="M 96,102
+               C 96,54 176,42 188,82
+               C 202,42 270,42 278,84
+               C 292,42 360,42 368,84
+               C 382,42 450,42 458,84
+               C 472,42 528,42 542,84
+               C 550,42 618,42 632,84
+               C 640,42 708,42 722,84
+               C 730,42 798,42 812,82
+               C 824,42 904,54 904,102" fill="#A9CEDB" stroke="#363940" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="side-decor">
+      
+      <g transform="translate(132, 132) rotate(-45)">
+        <ellipse cx="0" cy="-22" rx="9" ry="20" fill="#5D748B" />
+        <ellipse cx="-16" cy="-14" rx="8" ry="17" transform="rotate(-35 -16 -14)" fill="#5D748B" />
+        <ellipse cx="16" cy="-14" rx="8" ry="17" transform="rotate(35 16 -14)" fill="#5D748B" />
+      </g>
+
+      
+      <path d="M 207,132 C 207,66 261,66 261,132 Z" fill="#FFFFFF" stroke="#363940" stroke-width="3" />
+      <path d="M 215,132 C 215,82 253,82 253,132 Z" fill="#9ED3CC" stroke="#363940" stroke-width="2.5" />
+      <path d="M 224,132 C 224,102 244,102 244,132 Z" fill="#5D748B" />
+
+      
+      <path d="M 303,132 C 303,80 343,80 343,132 Z" fill="#5D748B" />
+
+      
+      <path d="M 393,132 C 393,80 433,80 433,132 Z" fill="#5D748B" />
+
+      
+      <path d="M 472,132 C 472,64 528,64 528,132 Z" fill="#FFFFFF" stroke="#363940" stroke-width="3" />
+      <path d="M 480,132 C 480,80 520,80 520,132 Z" fill="#9ED3CC" stroke="#363940" stroke-width="2.5" />
+      <path d="M 490,132 C 490,100 510,100 510,132 Z" fill="#5D748B" />
+
+      
+      <path d="M 567,132 C 567,80 607,80 607,132 Z" fill="#5D748B" />
+
+      
+      <path d="M 657,132 C 657,80 697,80 697,132 Z" fill="#5D748B" />
+
+      
+      <path d="M 739,132 C 739,66 793,66 793,132 Z" fill="#FFFFFF" stroke="#363940" stroke-width="3" />
+      <path d="M 747,132 C 747,82 785,82 785,132 Z" fill="#9ED3CC" stroke="#363940" stroke-width="2.5" />
+      <path d="M 756,132 C 756,102 776,102 776,132 Z" fill="#5D748B" />
+
+      
+      <use href="#corner-teardrop" transform="translate(82, 78) rotate(-45)" />
+      <use href="#corner-teardrop" transform="translate(194, 54) rotate(-8)" />
+      <use href="#corner-teardrop" transform="translate(46, 184) rotate(-78)" />
+    </g>
+
+    
+    <mask id="vintage-scallop-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="136" y="136" width="728" height="728" rx="34" ry="34" fill="black" />
+    </mask>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="1000" fill="#F1E9D8" />
+
+  
+  <g mask="url(#vintage-scallop-mask)">
+    
+    <rect x="96" y="96" width="808" height="808" rx="48" ry="48" fill="#A9CEDB" />
+
+    
+    <use href="#scallop-edge-stroke" />
+    <use href="#scallop-edge-stroke" transform="rotate(90 500 500)" />
+    <use href="#scallop-edge-stroke" transform="rotate(180 500 500)" />
+    <use href="#scallop-edge-stroke" transform="rotate(270 500 500)" />
+
+    
+    <use href="#side-decor" />
+    <use href="#side-decor" transform="rotate(90 500 500)" />
+    <use href="#side-decor" transform="rotate(180 500 500)" />
+    <use href="#side-decor" transform="rotate(270 500 500)" />
+
+    
+    <rect x="128" y="128" width="744" height="744" rx="40" ry="40" fill="none" stroke="#53687E" stroke-width="16" />
+  </g>
+
+  
+  <rect x="136" y="136" width="728" height="728" rx="34" ry="34" fill="#323438" stroke="#363940" stroke-width="3" />
+</svg>

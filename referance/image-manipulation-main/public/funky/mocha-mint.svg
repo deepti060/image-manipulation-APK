@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <pattern id="earthy-diagonal-stripes" width="192" height="192" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      
+      <rect x="0" y="0" width="48" height="192" fill="#81634E" />
+      
+      <rect x="48" y="0" width="48" height="192" fill="#B2C7BE" />
+      
+      <rect x="96" y="0" width="48" height="192" fill="#81634E" />
+      
+      <rect x="144" y="0" width="48" height="192" fill="#E1A393" />
+    </pattern>
+
+    
+    <mask id="frame-cutout-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="102" y="102" width="796" height="796" fill="black" />
+    </mask>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="1000" fill="url(#earthy-diagonal-stripes)" mask="url(#frame-cutout-mask)" />
+
+  
+  <rect x="96" y="96" width="808" height="808" fill="none" stroke="#6B513E" stroke-width="12" />
+
+  
+  <rect x="102" y="102" width="796" height="796" fill="#323438" />
+</svg>

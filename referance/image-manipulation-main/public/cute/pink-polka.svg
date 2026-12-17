@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    
+    <g id="pink-edge">
+      <circle cx="40" cy="36" r="26" fill="#E3324D" />
+      <circle cx="80" cy="36" r="26" fill="#E3324D" />
+      <circle cx="120" cy="36" r="26" fill="#E3324D" />
+      <circle cx="160" cy="36" r="26" fill="#E3324D" />
+      <circle cx="200" cy="36" r="26" fill="#E3324D" />
+      <circle cx="240" cy="36" r="26" fill="#E3324D" />
+      <circle cx="280" cy="36" r="26" fill="#E3324D" />
+      <circle cx="320" cy="36" r="26" fill="#E3324D" />
+      <circle cx="360" cy="36" r="26" fill="#E3324D" />
+
+      
+      <circle cx="40" cy="36" r="10.5" fill="#FFFFFF" />
+      <circle cx="80" cy="36" r="10.5" fill="#FFFFFF" />
+      <circle cx="120" cy="36" r="10.5" fill="#FFFFFF" />
+      <circle cx="160" cy="36" r="10.5" fill="#FFFFFF" />
+      <circle cx="200" cy="36" r="10.5" fill="#FFFFFF" />
+      <circle cx="240" cy="36" r="10.5" fill="#FFFFFF" />
+      <circle cx="280" cy="36" r="10.5" fill="#FFFFFF" />
+      <circle cx="320" cy="36" r="10.5" fill="#FFFFFF" />
+      <circle cx="360" cy="36" r="10.5" fill="#FFFFFF" />
+
+      
+      <circle cx="62" cy="58" r="10.5" fill="#F9BFC8" />
+      <circle cx="117" cy="58" r="10.5" fill="#F9BFC8" />
+      <circle cx="172" cy="58" r="10.5" fill="#F9BFC8" />
+      <circle cx="228" cy="58" r="10.5" fill="#F9BFC8" />
+      <circle cx="283" cy="58" r="10.5" fill="#F9BFC8" />
+      <circle cx="338" cy="58" r="10.5" fill="#F9BFC8" />
+
+      
+      <circle cx="145" cy="88" r="11" fill="#F9BFC8" />
+      <circle cx="255" cy="88" r="11" fill="#F9BFC8" />
+    </g>
+  </defs>
+
+  
+  <rect x="36" y="36" width="328" height="328" fill="#E3324D" />
+
+  
+  <use href="#pink-edge" />
+  <use href="#pink-edge" transform="rotate(90 200 200)" />
+  <use href="#pink-edge" transform="rotate(180 200 200)" />
+  <use href="#pink-edge" transform="rotate(270 200 200)" />
+
+  
+  <rect x="92" y="92" width="216" height="216" rx="16" ry="16" fill="#2A2B2E" />
+</svg>

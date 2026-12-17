@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <mask id="film-window-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="102" y="102" width="796" height="796" fill="black" />
+    </mask>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="1000" fill="#0A0A0C" mask="url(#film-window-mask)" />
+
+  
+  <g fill="#D97324" font-family="&#39;Courier New&#39;, Courier, monospace" font-weight="bold" font-size="40" letter-spacing="3">
+    
+    <text x="38" y="68">2</text>
+
+    
+    <polygon points="96,54 142,36 142,72" />
+
+    
+    <text x="168" y="68">RLP100</text>
+
+    
+    <text x="484" y="68">465</text>
+
+    
+    <text x="678" y="68">3</text>
+
+    
+    <polygon points="750,54 796,36 796,72" />
+
+    
+    <text x="808" y="68">RLP100</text>
+  </g>
+
+  
+  <rect x="102" y="102" width="796" height="796" fill="#323438" />
+</svg>

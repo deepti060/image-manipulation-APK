@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "image-manipulation-app",
+    "name": "PIXORA",
     "slug": "image-manipulation-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "imagemanipulationapp",
+    "scheme": "pixora",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -31,6 +31,21 @@
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow PIXORA to access your photos for editing.",
+          "cameraPermission": "Allow PIXORA to use the camera to capture photos."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow PIXORA to save edited photos to your gallery.",
+          "savePhotosPermission": "Allow PIXORA to save edited photos to your gallery."
         }
       ]
     ],

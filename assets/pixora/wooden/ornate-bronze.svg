@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <linearGradient id="bronze-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B3719" />
+      <stop offset="18%" stop-color="#D48242" />
+      <stop offset="35%" stop-color="#FCE1B6" />
+      <stop offset="52%" stop-color="#B85F28" />
+      <stop offset="72%" stop-color="#F6C88F" />
+      <stop offset="88%" stop-color="#7A3E1D" />
+      <stop offset="100%" stop-color="#E8B278" />
+    </linearGradient>
+
+    
+    <linearGradient id="cream-liner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7DFC2" />
+      <stop offset="50%" stop-color="#E3B382" />
+      <stop offset="100%" stop-color="#C98A54" />
+    </linearGradient>
+
+    
+    <g id="acanthus-scroll">
+      <path d="M -85,12 C -65,-14 -32,-18 0,-6 C 32,-18 65,-14 85,12 C 55,6 32,14 0,24 C -32,14 -55,6 -85,12 Z" fill="#6E3518" />
+      <path d="M -70,8 C -52,-8 -26,-10 0,-2 C 26,-10 52,-8 70,8 C 46,4 24,10 0,18 C -24,10 -46,4 -70,8 Z" fill="#D98B4C" />
+      <circle cx="0" cy="4" r="9" fill="#542610" />
+      <circle cx="0" cy="4" r="4" fill="#F5CFA0" />
+    </g>
+
+    
+    <pattern id="bronze-beads" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.5" fill="#7D3E1C" />
+      <circle cx="7" cy="7" r="2.2" fill="#FAD7AC" />
+    </pattern>
+
+    
+    <mask id="ornate-bronze-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="130" y="130" width="740" height="740" fill="black" />
+    </mask>
+  </defs>
+
+  <g mask="url(#ornate-bronze-mask)">
+    
+    <rect x="0" y="0" width="1000" height="1000" fill="#8C4822" />
+
+    
+    <polygon points="0,0 1000,0 885,115 115,115" fill="url(#bronze-bevel)" />
+    <polygon points="1000,0 1000,1000 885,885 885,115" fill="url(#bronze-bevel)" />
+    <polygon points="1000,1000 0,1000 115,885 885,885" fill="url(#bronze-bevel)" />
+    <polygon points="0,1000 0,0 115,115 115,885" fill="url(#bronze-bevel)" />
+
+    
+    <g>
+      <use href="#acanthus-scroll" transform="translate(500, 34)" />
+      <use href="#acanthus-scroll" transform="translate(966, 500) rotate(90)" />
+      <use href="#acanthus-scroll" transform="translate(500, 966) rotate(180)" />
+      <use href="#acanthus-scroll" transform="translate(34, 500) rotate(270)" />
+
+      
+      <use href="#acanthus-scroll" transform="translate(90, 32) scale(1.15)" />
+      <use href="#acanthus-scroll" transform="translate(910, 32) scale(1.15)" />
+      <use href="#acanthus-scroll" transform="translate(90, 968) rotate(180) scale(1.15)" />
+      <use href="#acanthus-scroll" transform="translate(910, 968) rotate(180) scale(1.15)" />
+    </g>
+
+    
+    <rect x="78" y="78" width="844" height="844" fill="none" stroke="#4D240E" stroke-width="8" />
+    <rect x="94" y="94" width="812" height="812" fill="none" stroke="url(#bronze-beads)" stroke-width="14" />
+
+    
+    <rect x="114" y="114" width="772" height="772" fill="none" stroke="url(#cream-liner)" stroke-width="24" />
+    <rect x="128" y="128" width="744" height="744" fill="none" stroke="#4A2511" stroke-width="4" />
+  </g>
+
+  
+  <rect x="130" y="130" width="740" height="740" fill="#323438" />
+</svg>

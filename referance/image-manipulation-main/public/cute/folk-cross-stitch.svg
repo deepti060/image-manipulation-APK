@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <pattern id="red-stitch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M 1.5,1.5 L 8.5,8.5 M 8.5,1.5 L 1.5,8.5" stroke="#DF2E28" stroke-width="2.3" stroke-linecap="round" />
+    </pattern>
+
+    <pattern id="black-stitch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M 1.5,1.5 L 8.5,8.5 M 8.5,1.5 L 1.5,8.5" stroke="#232226" stroke-width="2.3" stroke-linecap="round" />
+    </pattern>
+
+    
+    <g id="folk-motif-unit">
+      
+      <polygon points="0,0 20,0 70,50 120,0 120,20 70,70 20,20 0,20" fill="url(#red-stitch)" />
+      <polygon points="0,40 20,40 70,90 120,40 120,60 70,110 20,60 0,60" fill="url(#red-stitch)" />
+      <polygon points="0,100 30,100 30,120 0,120" fill="url(#red-stitch)" />
+      <polygon points="90,100 120,100 120,120 90,120" fill="url(#red-stitch)" />
+
+      
+      <polygon points="40,0 80,0 60,20" fill="url(#black-stitch)" />
+      <polygon points="60,80 90,110 30,110" fill="url(#black-stitch)" />
+      <polygon points="0,70 20,90 0,110" fill="url(#black-stitch)" />
+      <polygon points="120,70 100,90 120,110" fill="url(#black-stitch)" />
+
+      
+      <path d="M 35,35 L 55,55 M 40,30 L 45,35 M 30,40 L 35,45" stroke="#232226" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 85,35 L 65,55 M 80,30 L 75,35 M 90,40 L 85,45" stroke="#232226" stroke-width="2.2" stroke-linecap="round" />
+      <rect x="57" y="45" width="6" height="25" fill="url(#black-stitch)" />
+    </g>
+
+    
+    <g id="folk-corner-unit">
+      
+      <polygon points="0,0 120,0 120,20 20,20 20,120 0,120" fill="url(#red-stitch)" />
+      <polygon points="40,40 90,40 90,60 60,60 60,90 40,90" fill="url(#red-stitch)" />
+      <polygon points="80,80 120,80 120,120 80,120" fill="url(#red-stitch)" />
+      
+      <polygon points="0,30 30,30 30,0 15,0 15,15 0,15" fill="url(#black-stitch)" />
+      <polygon points="65,65 115,115 100,115 65,80" fill="url(#black-stitch)" />
+      
+      <path d="M 35,35 L 75,75 M 45,30 L 50,35 M 30,45 L 35,50 M 60,45 L 65,50 M 45,60 L 50,65" stroke="#232226" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="folk-side-strip">
+      <use href="#folk-corner-unit" x="20" y="20" />
+      <use href="#folk-motif-unit" x="140" y="20" />
+      <use href="#folk-motif-unit" x="260" y="20" />
+      <use href="#folk-motif-unit" x="380" y="20" />
+      <use href="#folk-motif-unit" x="500" y="20" />
+      <use href="#folk-motif-unit" x="620" y="20" />
+      <use href="#folk-motif-unit" x="740" y="20" />
+      <use href="#folk-corner-unit" transform="translate(980, 20) scale(-1, 1)" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="1000" fill="#FFFFFF" />
+
+  
+  <rect x="5" y="5" width="990" height="990" fill="none" stroke="url(#black-stitch)" stroke-width="10" />
+
+  
+  <g>
+    <use href="#folk-side-strip" />
+    <use href="#folk-side-strip" transform="rotate(90 500 500)" />
+    <use href="#folk-side-strip" transform="rotate(180 500 500)" />
+    <use href="#folk-side-strip" transform="rotate(270 500 500)" />
+  </g>
+
+  
+  <rect x="155" y="155" width="690" height="690" fill="none" stroke="url(#black-stitch)" stroke-width="10" />
+</svg>

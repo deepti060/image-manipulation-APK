@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    --slider-track: #e2e8f0;
+    --accent-slider: #0d9488;
+  }
+
+  .dark {
+    --slider-track: #334155;
+    --accent-slider: #14b8a6;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+}
+
+.editor-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.editor-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.editor-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1.5px solid var(--accent-slider, #0d9488);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.editor-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+}
+
+.editor-range::-moz-range-track {
+  height: 2px;
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.editor-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1.5px solid var(--accent-slider, #0d9488);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+}
+
+.editor-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+.editor-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.editor-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editor-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgba(148, 163, 184, 0.4);
+}
+
+.editor-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.65);
+}
+
+/* Home & Dashboard design tokens */
+@theme {
+  --color-brand-50: #eafaf6;
+  --color-brand-100: #d3f4ec;
+  --color-brand-200: #a9e8da;
+  --color-brand-300: #6fd6c2;
+  --color-brand-400: #2fbfa6;
+  --color-brand-500: #08a88d;
+  --color-brand-600: #029a80;
+  --color-brand-700: #02806a;
+  --color-brand-800: #05665a;
+  --color-brand-900: #05595b;
+  --color-ink: #0b1b33;
+  --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+}
+
+.font-design {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+.card-shadow {
+  box-shadow: 0 1px 2px rgba(5, 89, 91, 0.04), 0 8px 24px -10px rgba(5, 89, 91, 0.16);
+}
+
+.dark .card-shadow {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+}

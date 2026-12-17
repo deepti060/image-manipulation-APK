@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <g id="deco-corner">
+      
+      <rect x="92" y="92" width="48" height="48" fill="#FFFFFF" />
+      
+      <path d="M 92,188 L 188,188 L 188,92" fill="none" stroke="#FFFFFF" stroke-width="10" />
+      
+      <path d="M 92,232 L 232,232 L 232,92" fill="none" stroke="#FFFFFF" stroke-width="32" />
+      
+      <circle cx="132" cy="284" r="34" fill="none" stroke="#FFFFFF" stroke-width="9" />
+      <circle cx="284" cy="132" r="34" fill="none" stroke="#FFFFFF" stroke-width="9" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="1000" fill="#323438" />
+
+  
+  <g fill="#FFFFFF">
+    
+    <rect x="0" y="56" width="1000" height="12" />
+    <rect x="0" y="86" width="1000" height="12" />
+    
+    <rect x="0" y="902" width="1000" height="12" />
+    <rect x="0" y="932" width="1000" height="12" />
+    
+    <rect x="56" y="0" width="12" height="1000" />
+    <rect x="86" y="0" width="12" height="1000" />
+    
+    <rect x="902" y="0" width="12" height="1000" />
+    <rect x="932" y="0" width="12" height="1000" />
+  </g>
+
+  
+  <g>
+    <use href="#deco-corner" />
+    <use href="#deco-corner" transform="rotate(90 500 500)" />
+    <use href="#deco-corner" transform="rotate(180 500 500)" />
+    <use href="#deco-corner" transform="rotate(270 500 500)" />
+  </g>
+</svg>

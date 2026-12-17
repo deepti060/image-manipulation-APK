@@ -1,0 +1,62 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="196" height="196" viewBox="0 0 196 196">
+
+  <defs>
+    <!-- Blue and white zigzag background -->
+    <pattern id="chevron" width="32" height="28"
+             patternUnits="userSpaceOnUse">
+      <rect width="32" height="28" fill="#91c4e5"/>
+      <path d="M-16 0 L0 14 L16 0 L32 14 L48 0"
+            fill="none" stroke="#e9f5fa"
+            stroke-width="5"/>
+      <path d="M-16 14 L0 28 L16 14 L32 28 L48 14"
+            fill="none" stroke="#d3e9f5"
+            stroke-width="2"/>
+    </pattern>
+
+    <!-- Orange and cream checker border -->
+    <pattern id="checker" width="14" height="14"
+             patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#f6e4c5"/>
+      <rect width="7" height="7" fill="#e5a85e"/>
+      <rect x="7" y="7" width="7" height="7"
+            fill="#e5a85e"/>
+    </pattern>
+
+    <!-- Frame shadow -->
+    <filter id="frameShadow" x="-20%" y="-20%"
+            width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="196" height="196" fill="url(#chevron)"/>
+
+  <!-- Outer frame shadow -->
+  <rect x="18" y="19" width="160" height="158"
+        fill="#344c5b" opacity=".35"
+        filter="url(#frameShadow)"/>
+
+  <!-- White outer frame -->
+  <rect x="18" y="18" width="160" height="160"
+        fill="#f9f8f0"/>
+
+  <!-- Inner soft border -->
+  <rect x="22" y="22" width="152" height="152"
+        fill="#d5d1c8"/>
+
+  <!-- Decorative checker border -->
+  <rect x="24" y="24" width="148" height="148"
+        fill="url(#checker)"/>
+
+  <!-- White inner separator -->
+  <rect x="30" y="30" width="136" height="136"
+        fill="#f7f4e9"/>
+
+  <!-- Center dark square -->
+  <rect x="32" y="32" width="132" height="132"
+        fill="#303034"/>
+
+</svg>

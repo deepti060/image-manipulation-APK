@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <pattern id="walnut-grain-h" width="280" height="90" patternUnits="userSpaceOnUse">
+      <rect width="280" height="90" fill="#7D5836" />
+      <path d="M 0,14 Q 90,8 180,18 T 280,12" fill="none" stroke="#4F341C" stroke-width="4" opacity="0.65" />
+      <path d="M 0,34 Q 100,42 200,30 T 280,36" fill="none" stroke="#9C734B" stroke-width="3.5" opacity="0.5" />
+      <path d="M 0,56 Q 80,48 170,60 T 280,54" fill="none" stroke="#3D2612" stroke-width="3.5" opacity="0.6" />
+      <path d="M 0,76 Q 110,82 210,70 T 280,78" fill="none" stroke="#8F6741" stroke-width="3" opacity="0.55" />
+    </pattern>
+
+    <pattern id="walnut-grain-v" width="90" height="280" patternUnits="userSpaceOnUse">
+      <rect width="90" height="280" fill="#755130" />
+      <path d="M 16,0 Q 10,90 20,180 T 14,280" fill="none" stroke="#472E17" stroke-width="4" opacity="0.65" />
+      <path d="M 38,0 Q 46,100 34,200 T 40,280" fill="none" stroke="#966E47" stroke-width="3.5" opacity="0.5" />
+      <path d="M 60,0 Q 52,80 64,170 T 58,280" fill="none" stroke="#382210" stroke-width="3.5" opacity="0.6" />
+      <path d="M 78,0 Q 84,110 72,210 T 78,280" fill="none" stroke="#8A623C" stroke-width="3" opacity="0.55" />
+    </pattern>
+
+    
+    <linearGradient id="walnut-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E1B0B" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#A67D53" stop-opacity="0.2" />
+      <stop offset="85%" stop-color="#291708" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#1A0E04" stop-opacity="0.8" />
+    </linearGradient>
+
+    <mask id="walnut-frame-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="86" y="86" width="828" height="828" fill="black" />
+    </mask>
+  </defs>
+
+  <g mask="url(#walnut-frame-mask)">
+    
+    <polygon points="0,0 1000,0 914,86 86,86" fill="url(#walnut-grain-h)" />
+    <polygon points="1000,0 1000,1000 914,914 914,86" fill="url(#walnut-grain-v)" />
+    <polygon points="1000,1000 0,1000 86,914 914,914" fill="url(#walnut-grain-h)" />
+    <polygon points="0,1000 0,0 86,86 86,914" fill="url(#walnut-grain-v)" />
+
+    
+    <polygon points="0,0 1000,0 914,86 86,86" fill="url(#walnut-bevel)" />
+    <polygon points="1000,1000 0,1000 86,914 914,914" fill="url(#walnut-bevel)" />
+
+    
+    <g stroke="#331E0C" stroke-width="3" opacity="0.75">
+      <line x1="0" y1="0" x2="86" y2="86" />
+      <line x1="1000" y1="0" x2="914" y2="86" />
+      <line x1="1000" y1="1000" x2="914" y2="914" />
+      <line x1="0" y1="1000" x2="86" y2="914" />
+    </g>
+
+    
+    <rect x="86" y="86" width="828" height="828" fill="none" stroke="#241407" stroke-width="5" />
+  </g>
+
+  
+  <rect x="86" y="86" width="828" height="828" fill="#323438" />
+</svg>

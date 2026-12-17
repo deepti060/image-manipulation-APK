@@ -1,0 +1,28 @@
+{
+  "name": "image-editor",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack && rm -rf dist && cp -R out dist",
+    "start": "next start",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "fabric": "^7.4.0",
+    "lucide-react": "^1.39.0",
+    "next": "latest",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "oxlint": "^1.79.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.2"
+  }
+}

@@ -1,0 +1,108 @@
+declare module 'lucide-react' {
+  import type { ComponentType, SVGProps } from 'react'
+
+  export interface LucideProps extends SVGProps<SVGSVGElement> {
+    size?: string | number
+    strokeWidth?: string | number
+    absoluteStrokeWidth?: boolean
+  }
+
+  export type LucideIcon = ComponentType<LucideProps>
+
+  export const AlignCenter: LucideIcon
+  export const AlignLeft: LucideIcon
+  export const AlignRight: LucideIcon
+  export const ArrowLeftRight: LucideIcon
+  export const ArrowRight: LucideIcon
+  export const Bold: LucideIcon
+  export const Brush: LucideIcon
+  export const Camera: LucideIcon
+  export const Check: LucideIcon
+  export const CheckCircle2: LucideIcon
+  export const ChevronDown: LucideIcon
+  export const ChevronLeft: LucideIcon
+  export const ChevronRight: LucideIcon
+  export const ChevronUp: LucideIcon
+  export const Circle: LucideIcon
+  export const CircleHelp: LucideIcon
+  export const Cloud: LucideIcon
+  export const Crop: LucideIcon
+  export const Crown: LucideIcon
+  export const Diamond: LucideIcon
+  export const Download: LucideIcon
+  export const Eraser: LucideIcon
+  export const Eye: LucideIcon
+  export const EyeOff: LucideIcon
+  export const FileText: LucideIcon
+  export const Film: LucideIcon
+  export const FlaskConical: LucideIcon
+  export const FlipHorizontal2: LucideIcon
+  export const FlipVertical2: LucideIcon
+  export const Focus: LucideIcon
+  export const FolderOpen: LucideIcon
+  export const Frame: LucideIcon
+  export const Gem: LucideIcon
+  export const Grid3x3: LucideIcon
+  export const Heart: LucideIcon
+  export const HelpCircle: LucideIcon
+  export const Hexagon: LucideIcon
+  export const Home: LucideIcon
+  export const Image: LucideIcon
+  export const ImagePlus: LucideIcon
+  export const Infinity: LucideIcon
+  export const Italic: LucideIcon
+  export const Layers: LucideIcon
+  export const LayoutDashboard: LucideIcon
+  export const LayoutGrid: LucideIcon
+  export const Lock: LucideIcon
+  export const LogIn: LucideIcon
+  export const LogOut: LucideIcon
+  export const Mail: LucideIcon
+  export const Maximize2: LucideIcon
+  export const Menu: LucideIcon
+  export const Minus: LucideIcon
+  export const Monitor: LucideIcon
+  export const Moon: LucideIcon
+  export const Paintbrush: LucideIcon
+  export const Palette: LucideIcon
+  export const PenLine: LucideIcon
+  export const Pentagon: LucideIcon
+  export const Play: LucideIcon
+  export const Plus: LucideIcon
+  export const RectangleHorizontal: LucideIcon
+  export const Redo2: LucideIcon
+  export const Rocket: LucideIcon
+  export const RotateCcw: LucideIcon
+  export const RotateCw: LucideIcon
+  export const ScanFace: LucideIcon
+  export const Scissors: LucideIcon
+  export const Search: LucideIcon
+  export const Settings: LucideIcon
+  export const Shapes: LucideIcon
+  export const ShieldCheck: LucideIcon
+  export const Sliders: LucideIcon
+  export const SlidersHorizontal: LucideIcon
+  export const Smartphone: LucideIcon
+  export const Smile: LucideIcon
+  export const Sparkles: LucideIcon
+  export const Square: LucideIcon
+  export const SquareDashed: LucideIcon
+  export const SquareSquare: LucideIcon
+  export const Star: LucideIcon
+  export const Sun: LucideIcon
+  export const Trash2: LucideIcon
+  export const Triangle: LucideIcon
+  export const Type: LucideIcon
+  export const Underline: LucideIcon
+  export const Undo2: LucideIcon
+  export const Unlock: LucideIcon
+  export const Upload: LucideIcon
+  export const User: LucideIcon
+  export const Users: LucideIcon
+  export const Wand2: LucideIcon
+  export const WandSparkles: LucideIcon
+  export const X: LucideIcon
+  export const Zap: LucideIcon
+  export const ZoomIn: LucideIcon
+  export const ZoomOut: LucideIcon
+}

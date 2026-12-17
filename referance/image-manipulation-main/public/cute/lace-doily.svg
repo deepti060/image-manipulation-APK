@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    
+    <g id="lace-edge">
+      <circle cx="70" cy="34" r="20" fill="#FFFFFF" />
+      <circle cx="107" cy="34" r="20" fill="#FFFFFF" />
+      <circle cx="144" cy="34" r="20" fill="#FFFFFF" />
+      <circle cx="181" cy="34" r="20" fill="#FFFFFF" />
+      <circle cx="219" cy="34" r="20" fill="#FFFFFF" />
+      <circle cx="256" cy="34" r="20" fill="#FFFFFF" />
+      <circle cx="293" cy="34" r="20" fill="#FFFFFF" />
+      <circle cx="330" cy="34" r="20" fill="#FFFFFF" />
+      
+      <circle cx="70" cy="34" r="4.5" fill="#593E2B" />
+      <circle cx="107" cy="34" r="4.5" fill="#593E2B" />
+      <circle cx="144" cy="34" r="4.5" fill="#593E2B" />
+      <circle cx="181" cy="34" r="4.5" fill="#593E2B" />
+      <circle cx="219" cy="34" r="4.5" fill="#593E2B" />
+      <circle cx="256" cy="34" r="4.5" fill="#593E2B" />
+      <circle cx="293" cy="34" r="4.5" fill="#593E2B" />
+      <circle cx="330" cy="34" r="4.5" fill="#593E2B" />
+    </g>
+
+    
+    <g id="lace-corner">
+      <circle cx="34" cy="34" r="22" fill="#FFFFFF" />
+      <circle cx="22" cy="22" r="10" fill="#FFFFFF" />
+      <ellipse cx="32" cy="32" rx="3.5" ry="7" transform="rotate(-45 32 32)" fill="#593E2B" />
+      <ellipse cx="44" cy="28" rx="2.5" ry="5" transform="rotate(-15 44 28)" fill="#593E2B" />
+      <ellipse cx="28" cy="44" rx="2.5" ry="5" transform="rotate(-75 28 44)" fill="#593E2B" />
+      <circle cx="43" cy="43" r="3" fill="#593E2B" />
+    </g>
+  </defs>
+
+  
+  <rect width="400" height="400" fill="#593E2B" />
+
+  
+  <rect x="34" y="34" width="332" height="332" fill="#FFFFFF" />
+
+  
+  <use href="#lace-edge" />
+  <use href="#lace-edge" transform="rotate(90 200 200)" />
+  <use href="#lace-edge" transform="rotate(180 200 200)" />
+  <use href="#lace-edge" transform="rotate(270 200 200)" />
+
+  
+  <use href="#lace-corner" />
+  <use href="#lace-corner" transform="rotate(90 200 200)" />
+  <use href="#lace-corner" transform="rotate(180 200 200)" />
+  <use href="#lace-corner" transform="rotate(270 200 200)" />
+
+  
+  <rect x="55" y="55" width="290" height="290" fill="#2A2B2E" />
+</svg>

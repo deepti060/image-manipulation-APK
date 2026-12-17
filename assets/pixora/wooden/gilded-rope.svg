@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <linearGradient id="antique-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6E4E1A" />
+      <stop offset="20%" stop-color="#E8C670" />
+      <stop offset="40%" stop-color="#FFF0B8" />
+      <stop offset="65%" stop-color="#BA8B32" />
+      <stop offset="85%" stop-color="#F2D485" />
+      <stop offset="100%" stop-color="#593D10" />
+    </linearGradient>
+
+    
+    <pattern id="gold-rope-h" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#5E4112" />
+      <path d="M -4,22 L 14,0 L 24,0 L 6,22 Z" fill="#D9AC4E" />
+      <path d="M 0,22 L 16,2 L 20,2 L 4,22 Z" fill="#FFF2BD" />
+    </pattern>
+
+    
+    <pattern id="gold-beads" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#4A320C" />
+      <circle cx="7" cy="7" r="4.5" fill="#E3B857" />
+      <circle cx="6" cy="6" r="2" fill="#FFF5C8" />
+    </pattern>
+
+    <mask id="gilded-rope-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="96" y="96" width="808" height="808" fill="black" />
+    </mask>
+  </defs>
+
+  <g mask="url(#gilded-rope-mask)">
+    
+    <rect x="0" y="0" width="1000" height="1000" fill="#9E7324" />
+    <polygon points="0,0 1000,0 960,40 40,40" fill="url(#antique-gold)" />
+    <polygon points="1000,0 1000,1000 960,960 960,40" fill="url(#antique-gold)" />
+    <polygon points="1000,1000 0,1000 40,960 960,960" fill="url(#antique-gold)" />
+    <polygon points="0,1000 0,0 40,40 40,960" fill="url(#antique-gold)" />
+
+    
+    <rect x="46" y="46" width="908" height="908" fill="none" stroke="url(#gold-rope-h)" stroke-width="22" />
+    <rect x="35" y="35" width="930" height="930" fill="none" stroke="#47300A" stroke-width="3" />
+    <rect x="57" y="57" width="886" height="886" fill="none" stroke="#47300A" stroke-width="3" />
+
+    
+    <rect x="68" y="68" width="864" height="864" fill="none" stroke="url(#gold-beads)" stroke-width="14" />
+    <rect x="85" y="85" width="830" height="830" fill="none" stroke="#E8C36B" stroke-width="18" />
+    <rect x="95" y="95" width="810" height="810" fill="none" stroke="#3D2807" stroke-width="4" />
+
+    
+    <g stroke="#52370D" stroke-width="2" opacity="0.6">
+      <line x1="0" y1="0" x2="96" y2="96" />
+      <line x1="1000" y1="0" x2="904" y2="96" />
+      <line x1="1000" y1="1000" x2="904" y2="904" />
+      <line x1="0" y1="1000" x2="96" y2="904" />
+    </g>
+  </g>
+
+  
+  <rect x="96" y="96" width="808" height="808" fill="#323438" />
+</svg>

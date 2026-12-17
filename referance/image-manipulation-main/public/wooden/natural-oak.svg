@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <pattern id="oak-grain-h" width="300" height="80" patternUnits="userSpaceOnUse">
+      <rect width="300" height="80" fill="#C28D63" />
+      <path d="M 0,12 Q 80,6 160,15 T 300,10" fill="none" stroke="#9C653E" stroke-width="3.5" opacity="0.55" />
+      <path d="M 0,28 Q 110,36 210,24 T 300,30" fill="none" stroke="#DFB18A" stroke-width="4" opacity="0.5" />
+      <path d="M 0,46 Q 90,38 190,48 T 300,44" fill="none" stroke="#85512E" stroke-width="2.8" opacity="0.45" />
+      <path d="M 0,64 Q 120,72 230,60 T 300,66" fill="none" stroke="#D8A77E" stroke-width="3.5" opacity="0.55" />
+    </pattern>
+
+    <pattern id="oak-grain-v" width="80" height="300" patternUnits="userSpaceOnUse">
+      <rect width="80" height="300" fill="#BA845A" />
+      <path d="M 14,0 Q 8,80 18,160 T 12,300" fill="none" stroke="#8E5833" stroke-width="3.5" opacity="0.55" />
+      <path d="M 32,0 Q 40,110 28,210 T 34,300" fill="none" stroke="#DBAC84" stroke-width="4" opacity="0.5" />
+      <path d="M 52,0 Q 44,90 54,190 T 50,300" fill="none" stroke="#7D4B29" stroke-width="2.8" opacity="0.45" />
+      <path d="M 68,0 Q 74,120 62,230 T 68,300" fill="none" stroke="#D19F76" stroke-width="3.5" opacity="0.55" />
+    </pattern>
+
+    
+    <linearGradient id="oak-top-shade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5E351B" stop-opacity="0.45" />
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="85%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#4A2711" stop-opacity="0.5" />
+    </linearGradient>
+
+    <mask id="oak-frame-mask">
+      <rect x="0" y="0" width="1000" height="1000" fill="white" />
+      <rect x="58" y="58" width="884" height="884" fill="black" />
+    </mask>
+  </defs>
+
+  <g mask="url(#oak-frame-mask)">
+    
+    <polygon points="0,0 1000,0 942,58 58,58" fill="url(#oak-grain-h)" />
+    <polygon points="1000,0 1000,1000 942,942 942,58" fill="url(#oak-grain-v)" />
+    <polygon points="1000,1000 0,1000 58,942 942,942" fill="url(#oak-grain-h)" />
+    <polygon points="0,1000 0,0 58,58 58,942" fill="url(#oak-grain-v)" />
+
+    
+    <polygon points="0,0 1000,0 942,58 58,58" fill="url(#oak-top-shade)" />
+    <polygon points="1000,1000 0,1000 58,942 942,942" fill="url(#oak-top-shade)" />
+
+    
+    <g stroke="#6B3E21" stroke-width="2.5" opacity="0.7">
+      <line x1="0" y1="0" x2="58" y2="58" />
+      <line x1="1000" y1="0" x2="942" y2="58" />
+      <line x1="1000" y1="1000" x2="942" y2="942" />
+      <line x1="0" y1="1000" x2="58" y2="942" />
+    </g>
+
+    
+    <rect x="58" y="58" width="884" height="884" fill="none" stroke="#4D2912" stroke-width="4" />
+  </g>
+
+  
+  <rect x="58" y="58" width="884" height="884" fill="#323438" />
+</svg>
