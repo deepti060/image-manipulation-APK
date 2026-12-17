@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" width="340" height="220">
+  <defs>
+    <path id="arc_tg-inv-01" d="M 88,62 A 82,28 0 0,1 252,62" fill="none"/>
+  </defs>
+  <text font-family="Georgia, serif" font-size="11" fill="#334155" letter-spacing="2.5" opacity="0.75">
+    <textPath href="#arc_tg-inv-01" startOffset="50%" text-anchor="middle">SAVE THE DATE</textPath>
+  </text>
+  <text x="170" y="114" text-anchor="middle" font-family="'Great Vibes', 'Pacifico', Georgia, cursive" font-size="38" fill="#ec4899">Daniel &amp; Jenny</text>
+  <text x="170" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" font-size="9.5" fill="#334155" letter-spacing="1.4" opacity="0.8">YOU&apos;RE INVITED TO OUR ENGAGEMENT PARTY!</text>
+</svg>

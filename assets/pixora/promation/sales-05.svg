@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210">
+  <polygon points="35,62 285,48 272,148 25,158" fill="#111827"/>
+  <polygon points="175,20 142,95 170,95 148,185 205,88 174,88" fill="#facc15" opacity="0.95"/>
+  <text x="155" y="104" text-anchor="middle" font-family="Arial Black, sans-serif" font-style="italic" font-size="28" fill="#ffffff" stroke="#111827" stroke-width="4" paint-order="stroke">FLASH SALE</text>
+  <rect x="85" y="122" width="140" height="22" rx="4" fill="#facc15"/>
+  <text x="155" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#111827">24 HOURS ONLY</text>
+</svg>

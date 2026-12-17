@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import Svg, { Path } from 'react-native-svg'
 import { BrandLogo } from '@/components/BrandLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand'
@@ -63,7 +64,7 @@ export function AuthScreen({ initialMode = 'signin' }: AuthScreenProps) {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-[#f5fefc] dark:bg-[#0b0d12]">
+    <SafeAreaView className="flex-1 bg-[#e7fbf7] dark:bg-[#0b0d12]">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         className="flex-1"
@@ -90,22 +91,37 @@ export function AuthScreen({ initialMode = 'signin' }: AuthScreenProps) {
             <ThemeToggle />
           </View>
 
-          <View className="my-6 rounded-3xl border border-brand-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#131822]">
-            <View className="mb-5 flex-row rounded-2xl bg-slate-100 p-1 dark:bg-slate-800">
+          <View className="mt-4 items-center">
+            <Text className="text-center text-xl font-extrabold text-ink dark:text-white">
+              Smart Crop &amp; Photo Editing for{' '}
+              <Text className="text-brand-600 dark:text-brand-400">Everyone</Text>
+            </Text>
+            <Svg width={120} height={10} viewBox="0 0 180 14" fill="none">
+              <Path
+                d="M3 10C48 2 126 1 177 8"
+                stroke="#FACC15"
+                strokeWidth={5}
+                strokeLinecap="round"
+              />
+            </Svg>
+          </View>
+
+          <View className="my-5 rounded-3xl border border-teal-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#131720]">
+            <View className="mb-5 flex-row gap-1.5 rounded-2xl bg-slate-100 p-1 dark:bg-slate-800">
               <Pressable
                 onPress={() => {
                   setMode('signin')
                   setError(null)
                 }}
-                className={`flex-1 rounded-xl py-2.5 items-center ${
-                  mode === 'signin' ? 'bg-white dark:bg-slate-900' : ''
+                className={`flex-1 items-center rounded-xl py-2.5 ${
+                  mode === 'signin' ? 'bg-brand-600' : ''
                 }`}
               >
                 <Text
                   className={`text-xs font-bold ${
                     mode === 'signin'
-                      ? 'text-brand-700 dark:text-brand-300'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'text-white'
+                      : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
                   Sign In
@@ -116,18 +132,18 @@ export function AuthScreen({ initialMode = 'signin' }: AuthScreenProps) {
                   setMode('signup')
                   setError(null)
                 }}
-                className={`flex-1 rounded-xl py-2.5 items-center ${
-                  mode === 'signup' ? 'bg-white dark:bg-slate-900' : ''
+                className={`flex-1 items-center rounded-xl py-2.5 ${
+                  mode === 'signup' ? 'bg-brand-600' : ''
                 }`}
               >
                 <Text
                   className={`text-xs font-bold ${
                     mode === 'signup'
-                      ? 'text-brand-700 dark:text-brand-300'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'text-white'
+                      : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  Create Account
+                  Sign Up Free
                 </Text>
               </Pressable>
             </View>

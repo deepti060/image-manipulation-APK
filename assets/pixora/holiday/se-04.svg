@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <defs>
+    <linearGradient id="sumGr_se-04" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <text x="206" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="9" fill="#ffffff" transform="rotate(14 206 72)">LET'S GO!</text>
+  <g font-family="'Great Vibes', cursive" font-size="36" fill="url(#sumGr_se-04)">
+    <text x="132" y="106" text-anchor="middle">Summer</text>
+    <text x="184" y="138" text-anchor="middle">Holiday</text>
+  </g>
+  <text x="150" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" fill="#ffffff" letter-spacing="1.5">June, 2025</text>
+</svg>

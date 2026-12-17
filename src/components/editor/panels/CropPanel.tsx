@@ -5,8 +5,10 @@ import {
   FlipHorizontal2,
   FlipVertical2,
   Lock,
+  Monitor,
   RotateCcw,
   RotateCw,
+  Smartphone,
   Unlock,
   X,
 } from 'lucide-react-native'
@@ -66,6 +68,9 @@ function CropShapeIcon({ shape, active }: { shape: CropShapeType; active: boolea
 
 export function CropPanel() {
   const image = useEditorStore((s) => s.image)
+  const texts = useEditorStore((s) => s.texts)
+  const textGraphics = useEditorStore((s) => s.textGraphics)
+  const shapes = useEditorStore((s) => s.shapes)
   const adjustments = useEditorStore((s) => s.adjustments)
   const isCropping = useEditorStore((s) => s.isCropping)
   const cropShape = useEditorStore((s) => s.cropShape)
@@ -135,8 +140,33 @@ export function CropPanel() {
           cropTargetSize,
         )
         if (masked) {
+          const scaleX = masked.width / Math.max(1, cropRegion.width)
+          const scaleY = masked.height / Math.max(1, cropRegion.height)
           setIsCropping(false)
-          commitState({ image: masked })
+          commitState({
+            image: masked,
+            texts: texts.map((t) => ({
+              ...t,
+              x: (t.x - cropRegion.x) * scaleX,
+              y: (t.y - cropRegion.y) * scaleY,
+              width: t.width * scaleX,
+              fontSize: Math.max(8, Math.round(t.fontSize * scaleY)),
+            })),
+            textGraphics: textGraphics.map((g) => ({
+              ...g,
+              x: (g.x - cropRegion.x) * scaleX,
+              y: (g.y - cropRegion.y) * scaleY,
+              width: Math.max(20, g.width * scaleX),
+              height: Math.max(20, g.height * scaleY),
+            })),
+            shapes: shapes.map((sh) => ({
+              ...sh,
+              x: (sh.x - cropRegion.x) * scaleX,
+              y: (sh.y - cropRegion.y) * scaleY,
+              width: Math.max(10, sh.width * scaleX),
+              height: Math.max(10, sh.height * scaleY),
+            })),
+          })
           return
         }
       }
@@ -158,9 +188,32 @@ export function CropPanel() {
         compress: 1,
         format: SaveFormat.PNG,
       })
+      const scaleX = res.width / Math.max(1, cropRegion.width)
+      const scaleY = res.height / Math.max(1, cropRegion.height)
       setIsCropping(false)
       commitState({
         image: { src: res.uri, width: res.width, height: res.height },
+        texts: texts.map((t) => ({
+          ...t,
+          x: (t.x - cropRegion.x) * scaleX,
+          y: (t.y - cropRegion.y) * scaleY,
+          width: t.width * scaleX,
+          fontSize: Math.max(8, Math.round(t.fontSize * scaleY)),
+        })),
+        textGraphics: textGraphics.map((g) => ({
+          ...g,
+          x: (g.x - cropRegion.x) * scaleX,
+          y: (g.y - cropRegion.y) * scaleY,
+          width: Math.max(20, g.width * scaleX),
+          height: Math.max(20, g.height * scaleY),
+        })),
+        shapes: shapes.map((sh) => ({
+          ...sh,
+          x: (sh.x - cropRegion.x) * scaleX,
+          y: (sh.y - cropRegion.y) * scaleY,
+          width: Math.max(10, sh.width * scaleX),
+          height: Math.max(10, sh.height * scaleY),
+        })),
       })
     } finally {
       setBusy(false)
@@ -191,10 +244,44 @@ export function CropPanel() {
   const handleApplyResize = async () => {
     const w = Math.max(16, Math.min(4096, parseInt(resizeW, 10) || image.width))
     const h = Math.max(16, Math.min(4096, parseInt(resizeH, 10) || image.height))
-    if (w === image.width && h === image.height) return
-    await runTransform([{ resize: { width: w, height: h } }])
-    setResizeWInput(null)
-    setResizeHInput(null)
+    if (w === image.width && h === image.height || busy) return
+    setBusy(true)
+    try {
+      const res = await manipulateAsync(image.src, [{ resize: { width: w, height: h } }], {
+        compress: 1,
+        format: SaveFormat.PNG,
+      })
+      const scaleX = res.width / Math.max(1, image.width)
+      const scaleY = res.height / Math.max(1, image.height)
+      commitState({
+        image: { src: res.uri, width: res.width, height: res.height },
+        texts: texts.map((t) => ({
+          ...t,
+          x: t.x * scaleX,
+          y: t.y * scaleY,
+          width: t.width * scaleX,
+          fontSize: Math.max(8, Math.round(t.fontSize * scaleY)),
+        })),
+        textGraphics: textGraphics.map((g) => ({
+          ...g,
+          x: g.x * scaleX,
+          y: g.y * scaleY,
+          width: Math.max(20, g.width * scaleX),
+          height: Math.max(20, g.height * scaleY),
+        })),
+        shapes: shapes.map((s) => ({
+          ...s,
+          x: s.x * scaleX,
+          y: s.y * scaleY,
+          width: Math.max(10, s.width * scaleX),
+          height: Math.max(10, s.height * scaleY),
+        })),
+      })
+      setResizeWInput(null)
+      setResizeHInput(null)
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -417,18 +504,23 @@ export function CropPanel() {
                     computeCenteredCropRegion(image.width, image.height, null, preset),
                   )
                 }}
-                className={`rounded-xl border px-3 py-1.5 ${
+                className={`flex-row items-center gap-1.5 rounded-xl border px-3 py-1.5 ${
                   active
                     ? 'border-brand-600 bg-brand-600'
                     : 'border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800'
                 }`}
               >
+                {preset.id === 'mobile-wallpaper' ? (
+                  <Smartphone size={12} color={active ? '#ffffff' : '#64748b'} />
+                ) : (
+                  <Monitor size={12} color={active ? '#ffffff' : '#08a88d'} />
+                )}
                 <Text
                   className={`text-[11px] font-semibold ${
                     active ? 'text-white' : 'text-slate-700 dark:text-slate-300'
                   }`}
                 >
-                  {preset.label}
+                  {preset.label} ({preset.width}×{preset.height})
                 </Text>
               </Pressable>
             )

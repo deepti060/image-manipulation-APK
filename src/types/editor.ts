@@ -100,6 +100,12 @@ export type ImageAdjustments = {
 export type MosaicPattern = 'square' | 'triangle' | 'hexagon'
 export type MosaicBrushMode = 'add' | 'erase'
 
+export type MosaicStroke = {
+  points: { x: number; y: number }[]
+  size: number
+  mode: MosaicBrushMode
+}
+
 export type FilterSettings = {
   preset: FilterPresetId
   intensity: number // 0 to 100 (100 default)
@@ -128,6 +134,34 @@ export type TextObject = {
   textAlign: TextAlign
   fill: string
   opacity: number // 0 to 100
+  shadow: TextShadowConfig
+}
+
+export type TextGraphicObject = {
+  id: string
+  src: string
+  label: string
+  x: number
+  y: number
+  width: number
+  height: number
+  rotation: number
+  opacity: number // 0 to 100
+  shadow: TextShadowConfig
+}
+
+export type TextTemplateCategoryId = 'text-groups' | 'promation' | 'holiday'
+
+export type TextDraftSettings = {
+  fontFamily: string
+  fontSize: number
+  fontWeight: 'normal' | 'bold'
+  fontStyle: 'normal' | 'italic'
+  underline: boolean
+  textAlign: TextAlign
+  fill: string
+  opacity: number
+  rotation: number
   shadow: TextShadowConfig
 }
 
@@ -186,6 +220,7 @@ export type FrameSettings = {
 export type EditorSnapshot = {
   image: ImageState | null
   texts: TextObject[]
+  textGraphics: TextGraphicObject[]
   shapes: ShapeObject[]
   adjustments: ImageAdjustments
   filter: FilterSettings
@@ -242,6 +277,19 @@ export const DEFAULT_TEXT_SHADOW: TextShadowConfig = {
   blur: 6,
   offsetX: 2,
   offsetY: 2,
+}
+
+export const DEFAULT_TEXT_DRAFT: TextDraftSettings = {
+  fontFamily: 'Inter, sans-serif',
+  fontSize: 36,
+  fontWeight: 'normal',
+  fontStyle: 'normal',
+  underline: false,
+  textAlign: 'left',
+  fill: '#ffffff',
+  opacity: 100,
+  rotation: 0,
+  shadow: { ...DEFAULT_TEXT_SHADOW },
 }
 
 export const DEFAULT_FRAME: FrameSettings = {

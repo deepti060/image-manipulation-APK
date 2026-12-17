@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <text x="114" y="82" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="24" fill="#0891b2">APRIL</text>
+  <text x="86" y="132" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="44" fill="#ec4899">F</text>
+  <!-- Melting Pink Smiley Faces for 'OO' -->
+  <circle cx="132" cy="116" r="18" fill="#ec4899"/>
+  <path d="M116,124 Q118,144 122,126 Q128,148 134,126 Q142,142 146,122 Z" fill="#ec4899"/>
+  <line x1="126" y1="108" x2="126" y2="115" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="138" y1="108" x2="138" y2="115" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M123,121 Q128,117 132,121 Q136,125 141,121" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="174" cy="116" r="18" fill="#ec4899"/>
+  <path d="M158,124 Q162,142 168,126 Q174,146 180,126 Q186,140 190,122 Z" fill="#ec4899"/>
+  <line x1="168" y1="108" x2="168" y2="115" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="180" y1="108" x2="180" y2="115" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M165,121 Q170,117 174,121 Q178,125 183,121" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <text x="224" y="132" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="44" fill="#ec4899">LS</text>
+  <text x="218" y="152" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="22" fill="#0891b2">DAY</text>
+</svg>

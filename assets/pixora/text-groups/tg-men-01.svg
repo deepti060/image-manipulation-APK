@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" width="340" height="220">
+  <text x="170" y="44" text-anchor="middle" font-family="'Great Vibes', 'Pacifico', cursive" font-size="28" fill="#1e293b">Cupcakes</text>
+  <line x1="108" y1="52" x2="232" y2="52" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#1e293b">
+    
+        <text x="64" y="76">Chocolate</text>
+        <line x1="145" y1="73" x2="245" y2="73" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="1.5 3.5"/>
+        <text x="276" y="76" text-anchor="end" font-weight="600">$2</text>
+      
+        <text x="64" y="102">Blueberry</text>
+        <line x1="145" y1="99" x2="245" y2="99" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="1.5 3.5"/>
+        <text x="276" y="102" text-anchor="end" font-weight="600">$3</text>
+      
+        <text x="64" y="128">Strawberry</text>
+        <line x1="145" y1="125" x2="245" y2="125" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="1.5 3.5"/>
+        <text x="276" y="128" text-anchor="end" font-weight="600">$2</text>
+      
+        <text x="64" y="154">Matcha</text>
+        <line x1="145" y1="151" x2="245" y2="151" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="1.5 3.5"/>
+        <text x="276" y="154" text-anchor="end" font-weight="600">$4</text>
+      
+  </g>
+  <text x="170" y="194" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="8.5" fill="#64748b" letter-spacing="2">FRESHLY BAKED DAILY</text>
+</svg>

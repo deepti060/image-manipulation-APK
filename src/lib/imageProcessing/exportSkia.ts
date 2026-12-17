@@ -1,4 +1,5 @@
 import {
+  BlendMode,
   ClipOp,
   ImageFormat,
   PaintStyle,
@@ -7,13 +8,21 @@ import {
   StrokeJoin,
   TileMode,
   matchFont,
-  type SkSVG,
+  type SkCanvas,
+  type SkImage,
+  type SkPicture,
 } from '@shopify/react-native-skia'
 import { File, Paths } from 'expo-file-system'
 import { Platform } from 'react-native'
 import { getCropShapeSvgPath } from '@/lib/cropShapes'
-import { getFrameOptionById } from '@/lib/imageProcessing/framesCatalog'
+import { getFilterRecipe } from '@/lib/imageProcessing/filters'
 import { buildSkiaColorMatrix } from '@/lib/imageProcessing/skiaColorMatrix'
+import {
+  buildSkiaImageFilter,
+  createGrainShader,
+  drawMosaicStrokesOnCanvas,
+} from '@/lib/imageProcessing/skiaEffects'
+import { drawFramedPhotoSkia } from '@/lib/imageProcessing/skiaFrames'
 import { getShapeSvgPath, getStrokeDashArray } from '@/lib/shapes'
 import type {
   CropRegion,
@@ -24,180 +33,215 @@ import type {
   FrameSettings,
   ImageAdjustments,
   ImageState,
+  MosaicPattern,
+  MosaicStroke,
   ShapeObject,
+  TextGraphicObject,
   TextObject,
 } from '@/types/editor'
 
-type ExportParams = {
-  image: ImageState
+const svgGraphicCache = new Map<string, ReturnType<typeof Skia.SVG.MakeFromString>>()
+
+function getCachedGraphicSvg(xml: string) {
+  let cached = svgGraphicCache.get(xml)
+  if (cached === undefined) {
+    cached = Skia.SVG.MakeFromString(xml)
+    svgGraphicCache.set(xml, cached)
+  }
+  return cached
+}
+
+function resolvePlatformFontFamily(raw: string | undefined): string {
+  const fallback = Platform.select({ ios: 'Helvetica', default: 'sans-serif' }) ?? 'sans-serif'
+  if (!raw) return fallback
+  const lower = raw.toLowerCase()
+  if (lower.includes('mono') || lower.includes('courier')) {
+    return Platform.select({ ios: 'Courier New', default: 'monospace' }) ?? 'monospace'
+  }
+  if (
+    lower.includes('serif') ||
+    lower.includes('georgia') ||
+    lower.includes('times') ||
+    lower.includes('playfair') ||
+    lower.includes('cinzel') ||
+    lower.includes('lora') ||
+    lower.includes('merriweather') ||
+    lower.includes('marcellus') ||
+    lower.includes('abril')
+  ) {
+    return Platform.select({ ios: 'Georgia', default: 'serif' }) ?? 'serif'
+  }
+  if (
+    lower.includes('cursive') ||
+    lower.includes('vibes') ||
+    lower.includes('pacifico') ||
+    lower.includes('lobster') ||
+    lower.includes('dancing') ||
+    lower.includes('caveat') ||
+    lower.includes('sacramento') ||
+    lower.includes('comic')
+  ) {
+    return Platform.select({ ios: 'Snell Roundhand', default: 'cursive' }) ?? 'cursive'
+  }
+  if (lower.includes('impact') || lower.includes('bebas') || lower.includes('oswald') || lower.includes('anton')) {
+    return Platform.select({ ios: 'Helvetica Neue', default: 'sans-serif-condensed' }) ?? fallback
+  }
+  return fallback
+}
+
+export type CompositionRenderParams = {
+  skImage: SkImage
+  width: number
+  height: number
   adjustments: ImageAdjustments
   filter: FilterSettings
   frame: FrameSettings
-  frameSvg?: SkSVG | null
   shapes: ShapeObject[]
   texts: TextObject[]
-  format: ExportFormat
+  textGraphics?: TextGraphicObject[]
+  mosaicStrokes?: MosaicStroke[]
+  mosaicPattern?: MosaicPattern
+  mosaicIntensity?: number
+  isComparing?: boolean
 }
 
-export async function exportFullResComposition({
-  image,
-  adjustments,
-  filter,
-  frame,
-  frameSvg,
-  shapes,
-  texts,
-  format,
-}: ExportParams): Promise<string | null> {
-  const data = await Skia.Data.fromURI(image.src)
-  const skImage = Skia.Image.MakeImageFromEncoded(data)
-  if (!skImage) return null
-
-  const imgW = image.width
-  const imgH = image.height
-  const hasFrame = frame.style !== 'none'
-  const isPolaroid = hasFrame && frame.style.startsWith('polaroid')
-  const isShadow = hasFrame && frame.style.startsWith('shadow')
-
-  const pad = hasFrame
-    ? isPolaroid
-      ? Math.round((Math.min(imgW, imgH) * frame.outerSize) / 100)
-      : isShadow
-        ? Math.round((Math.min(imgW, imgH) * frame.shadowBorderSize) / 100)
-        : Math.round((Math.min(imgW, imgH) * frame.thickness) / 100)
-    : 0
-  const bottomExtra = isPolaroid ? Math.round((imgH * frame.captionSize) / 1000) : 0
-
-  const outW = imgW + pad * 2
-  const outH = imgH + pad * 2 + bottomExtra
-
-  const surface = Skia.Surface.MakeOffscreen(outW, outH)
-  if (!surface) return null
-  const canvas = surface.getCanvas()
-
-  // 1. Frame background
-  const frameOpt = getFrameOptionById(frame.style)
-  const isFilm = hasFrame && frame.style.startsWith('film')
-  if (hasFrame && !(isShadow && frame.transparentBorder)) {
-    const framePaint = Skia.Paint()
-    framePaint.setColor(Skia.Color(frame.color))
-    if (frameOpt?.previewKind === 'gradient') {
-      const shader = Skia.Shader.MakeLinearGradient(
-        { x: 0, y: 0 },
-        { x: outW, y: outH },
-        [Skia.Color(frame.color), Skia.Color(frameOpt.accentColor ?? '#0ea5e9')],
-        null,
-        TileMode.Clamp,
-      )
-      framePaint.setShader(shader)
-    }
-    const r = isPolaroid ? frame.polaroidRadius : frame.cornerRadius
-    const rrect = Skia.RRectXY(Skia.XYWHRect(0, 0, outW, outH), r, r)
-    canvas.drawRRect(rrect, framePaint)
-
-    if (isPolaroid && frame.innerSize > 0) {
-      const innerPad = Math.round((frame.innerSize * Math.min(imgW, imgH)) / 1000)
-      const innerPaint = Skia.Paint()
-      innerPaint.setColor(Skia.Color(frame.innerColor))
-      canvas.drawRect(
-        Skia.XYWHRect(pad - innerPad, pad - innerPad, imgW + innerPad * 2, imgH + innerPad * 2),
-        innerPaint,
-      )
-    }
-
-    if ((frameOpt?.previewKind === 'double' || frameOpt?.previewKind === 'dashed') && pad > 4) {
-      const borderPaint = Skia.Paint()
-      borderPaint.setColor(Skia.Color(frameOpt.accentColor ?? '#0f172a'))
-      borderPaint.setStyle(PaintStyle.Stroke)
-      borderPaint.setStrokeWidth(Math.max(2, pad * 0.1))
-      if (frameOpt.previewKind === 'dashed') {
-        borderPaint.setPathEffect(Skia.PathEffect.MakeDash([16, 10], 0))
-      }
-      const br = Math.max(0, r - 4)
-      canvas.drawRRect(
-        Skia.RRectXY(Skia.XYWHRect(pad * 0.45, pad * 0.45, outW - pad * 0.9, outH - pad * 0.9), br, br),
-        borderPaint,
-      )
-    }
-
-    if (isFilm && pad >= 8) {
-      const holePaint = Skia.Paint()
-      holePaint.setColor(Skia.Color('#f8fafc'))
-      const holeW = Math.max(8, pad * 0.45)
-      const holeH = pad * 0.5
-      const stepX = outW / 8
-      for (let i = 0; i < 8; i++) {
-        const hx = stepX * i + stepX * 0.28
-        canvas.drawRRect(Skia.RRectXY(Skia.XYWHRect(hx, pad * 0.25, holeW, holeH), 3, 3), holePaint)
-        canvas.drawRRect(
-          Skia.RRectXY(Skia.XYWHRect(hx, outH - pad * 0.75, holeW, holeH), 3, 3),
-          holePaint,
-        )
-      }
-    }
-  }
-
-  // 2. Photo with ColorMatrix, Blur & Straighten
-  canvas.save()
-  const cx = pad + imgW / 2
-  const cy = pad + imgH / 2
-  canvas.translate(cx, cy)
-  canvas.rotate(adjustments.straighten, 0, 0)
-  canvas.translate(-cx, -cy)
-
-  const imgPaint = Skia.Paint()
-  const matrix = buildSkiaColorMatrix(adjustments, filter)
-  imgPaint.setColorFilter(Skia.ColorFilter.MakeMatrix(matrix))
-  if (adjustments.blur > 0) {
-    imgPaint.setImageFilter(
-      Skia.ImageFilter.MakeBlur(adjustments.blur, adjustments.blur, TileMode.Clamp, null),
-    )
-  }
-
-  canvas.drawImageRect(
+export function drawCompositionOnCanvas(
+  canvas: SkCanvas,
+  {
     skImage,
-    Skia.XYWHRect(0, 0, skImage.width(), skImage.height()),
-    Skia.XYWHRect(pad, pad, imgW, imgH),
-    imgPaint,
-  )
+    width,
+    height,
+    adjustments,
+    filter,
+    frame,
+    shapes,
+    texts,
+    textGraphics = [],
+    mosaicStrokes = [],
+    mosaicPattern = 'square',
+    mosaicIntensity = 50,
+    isComparing = false,
+  }: CompositionRenderParams,
+) {
+  const effectiveFrame = isComparing ? { ...frame, style: 'none' } : frame
 
-  // Vignette
-  if (adjustments.vignette > 0) {
-    const vigPaint = Skia.Paint()
-    const radius = Math.max(imgW, imgH) * 0.72
-    const vigShader = Skia.Shader.MakeRadialGradient(
-      { x: cx, y: cy },
-      radius,
-      [
-        Skia.Color('rgba(0,0,0,0)'),
-        Skia.Color(`rgba(0,0,0,${(adjustments.vignette / 100) * 0.78})`),
-      ],
-      null,
-      TileMode.Clamp,
-    )
-    vigPaint.setShader(vigShader)
-    canvas.drawRect(Skia.XYWHRect(pad, pad, imgW, imgH), vigPaint)
-  }
-  canvas.restore()
-
-  // 2b. SVG Frame Overlay
-  if (hasFrame && frameSvg) {
+  const drawPhoto = (dx: number, dy: number, dw: number, dh: number) => {
     canvas.save()
-    canvas.drawSvg(frameSvg, outW, outH)
+    canvas.clipRect(Skia.XYWHRect(dx, dy, dw, dh), ClipOp.Intersect, true)
+
+    const cx = dx + dw / 2
+    const cy = dy + dh / 2
+    if (!isComparing && Math.abs(adjustments.straighten) >= 0.01) {
+      const rad = (Math.abs(adjustments.straighten) * Math.PI) / 180
+      const cos = Math.cos(rad)
+      const sin = Math.sin(rad)
+      const coverScale = Math.max(
+        (dw * cos + dh * sin) / Math.max(1, dw),
+        (dw * sin + dh * cos) / Math.max(1, dh),
+      )
+      canvas.translate(cx, cy)
+      canvas.rotate(adjustments.straighten, 0, 0)
+      canvas.scale(coverScale, coverScale)
+      canvas.translate(-cx, -cy)
+    }
+
+    const imgPaint = Skia.Paint()
+    if (!isComparing) {
+      const matrix = buildSkiaColorMatrix(adjustments, filter)
+      imgPaint.setColorFilter(Skia.ColorFilter.MakeMatrix(matrix))
+      const imgFilter = buildSkiaImageFilter(adjustments)
+      if (imgFilter) {
+        imgPaint.setImageFilter(imgFilter)
+      }
+    }
+
+    canvas.drawImageRect(
+      skImage,
+      Skia.XYWHRect(0, 0, skImage.width(), skImage.height()),
+      Skia.XYWHRect(dx, dy, dw, dh),
+      imgPaint,
+    )
+
+    // Unbaked Mosaic Brush strokes
+    if (!isComparing && mosaicStrokes.length > 0) {
+      const sx = dw / Math.max(1, width)
+      const sy = dh / Math.max(1, height)
+      canvas.save()
+      canvas.scale(sx, sy)
+      drawMosaicStrokesOnCanvas(
+        canvas,
+        skImage,
+        mosaicStrokes,
+        mosaicPattern,
+        mosaicIntensity,
+        dx / sx,
+        dy / sy,
+        width,
+        height,
+        1,
+      )
+      canvas.restore()
+    }
+
+    // Film Grain overlay
+    if (!isComparing && adjustments.grainIntensity > 0) {
+      const grainShader = createGrainShader(
+        dw,
+        dh,
+        adjustments.grainIntensity,
+        adjustments.grainRoughness,
+      )
+      if (grainShader) {
+        const gPaint = Skia.Paint()
+        gPaint.setShader(grainShader)
+        gPaint.setBlendMode(BlendMode.Overlay)
+        canvas.save()
+        canvas.translate(dx, dy)
+        canvas.drawRect(Skia.XYWHRect(0, 0, dw, dh), gPaint)
+        canvas.restore()
+      }
+    }
+
+    // Vignette (adjustment vignette + active filter preset vignette)
+    if (!isComparing) {
+      const recipe = filter.preset !== 'none' && filter.intensity > 0 ? getFilterRecipe(filter.preset) : null
+      const filterVig = recipe?.vignette ? recipe.vignette * (filter.intensity / 100) * 100 : 0
+      const totalVig = Math.min(100, adjustments.vignette + filterVig)
+      if (totalVig > 0) {
+        const vigPaint = Skia.Paint()
+        const radius = Math.max(dw, dh) * 0.72
+        vigPaint.setShader(
+          Skia.Shader.MakeRadialGradient(
+            { x: cx, y: cy },
+            radius,
+            [
+              Skia.Color('rgba(0,0,0,0)'),
+              Skia.Color(`rgba(0,0,0,${(totalVig / 100) * 0.78})`),
+            ],
+            [0.25, 1],
+            TileMode.Clamp,
+          ),
+        )
+        canvas.drawRect(Skia.XYWHRect(dx, dy, dw, dh), vigPaint)
+      }
+    }
+
     canvas.restore()
   }
 
-  // 3. Shapes
+  drawFramedPhotoSkia(canvas, width, height, effectiveFrame, drawPhoto)
+
+  if (isComparing) return
+
+  // Shapes
   for (const shape of shapes) {
-    const sx = pad + shape.x
-    const sy = pad + shape.y
-    const svgStr = getShapeSvgPath(shape.type, shape.width, shape.height, sx, sy)
+    const svgStr = getShapeSvgPath(shape.type, shape.width, shape.height, shape.x, shape.y)
     const skPath = Skia.Path.MakeFromSVGString(svgStr)
     if (!skPath) continue
 
     canvas.save()
-    const scx = sx + shape.width / 2
-    const scy = sy + shape.height / 2
+    const scx = shape.x + shape.width / 2
+    const scy = shape.y + shape.height / 2
     canvas.translate(scx, scy)
     canvas.rotate(shape.rotation, 0, 0)
     canvas.translate(-scx, -scy)
@@ -206,6 +250,7 @@ export async function exportFullResComposition({
       const fillPaint = Skia.Paint()
       fillPaint.setColor(Skia.Color(shape.fill))
       fillPaint.setStyle(PaintStyle.Fill)
+      fillPaint.setAntiAlias(true)
       canvas.drawPath(skPath, fillPaint)
     }
 
@@ -216,6 +261,7 @@ export async function exportFullResComposition({
       strokePaint.setStrokeWidth(shape.strokeWidth)
       strokePaint.setStrokeCap(StrokeCap.Round)
       strokePaint.setStrokeJoin(StrokeJoin.Round)
+      strokePaint.setAntiAlias(true)
       const dash = getStrokeDashArray(shape.strokeStyle, shape.strokeWidth)
       if (dash) {
         strokePaint.setPathEffect(Skia.PathEffect.MakeDash(dash, 0))
@@ -225,21 +271,61 @@ export async function exportFullResComposition({
     canvas.restore()
   }
 
-  // 4. Texts
-  const baseFontFamily = Platform.select({ ios: 'Helvetica', default: 'sans-serif' })
+  // Text Graphics (template decorative backgrounds)
+  for (const g of textGraphics) {
+    const skSvg = getCachedGraphicSvg(g.src)
+    if (!skSvg) continue
+    canvas.save()
+    const gcx = g.x + g.width / 2
+    const gcy = g.y + g.height / 2
+    canvas.translate(gcx, gcy)
+    canvas.rotate(g.rotation, 0, 0)
+    canvas.translate(-gcx, -gcy)
+
+    const layerPaint = Skia.Paint()
+    layerPaint.setAlphaf((g.opacity ?? 100) / 100)
+    if (g.shadow?.enabled) {
+      layerPaint.setImageFilter(
+        Skia.ImageFilter.MakeDropShadow(
+          g.shadow.offsetX,
+          g.shadow.offsetY,
+          g.shadow.blur * 0.5,
+          g.shadow.blur * 0.5,
+          Skia.Color(g.shadow.color),
+          null,
+        ),
+      )
+    }
+    canvas.saveLayer(layerPaint)
+    canvas.translate(g.x, g.y)
+    canvas.drawSvg(skSvg, g.width, g.height)
+    canvas.restore()
+    canvas.restore()
+  }
+
+  // Texts (supporting font family, bold/italic, underline, textAlign, shadow)
   for (const t of texts) {
+    const fontFamilyClean = resolvePlatformFontFamily(t.fontFamily)
     const font = matchFont({
-      fontFamily: t.fontFamily || baseFontFamily,
+      fontFamily: fontFamilyClean,
       fontSize: t.fontSize,
       fontStyle: t.fontStyle === 'italic' ? 'italic' : 'normal',
       fontWeight: t.fontWeight === 'bold' ? 'bold' : 'normal',
     })
-    const tx = pad + t.x
-    const ty = pad + t.y + t.fontSize
+
+    const measuredW = font.measureText(t.text || ' ').width
+    const boxW = Math.max(t.width, measuredW)
+    let textX = t.x
+    if (t.textAlign === 'center') {
+      textX = t.x + (t.width - measuredW) / 2
+    } else if (t.textAlign === 'right') {
+      textX = t.x + (t.width - measuredW)
+    }
+    const textY = t.y + t.fontSize
 
     canvas.save()
-    const tcx = tx + t.width / 2
-    const tcy = ty - t.fontSize / 2
+    const tcx = t.x + boxW / 2
+    const tcy = t.y + t.fontSize * 0.6
     canvas.translate(tcx, tcy)
     canvas.rotate(t.rotation, 0, 0)
     canvas.translate(-tcx, -tcy)
@@ -247,33 +333,133 @@ export async function exportFullResComposition({
     const textPaint = Skia.Paint()
     textPaint.setColor(Skia.Color(t.fill))
     textPaint.setAlphaf(t.opacity / 100)
+    textPaint.setAntiAlias(true)
     if (t.shadow.enabled) {
       textPaint.setImageFilter(
         Skia.ImageFilter.MakeDropShadow(
           t.shadow.offsetX,
           t.shadow.offsetY,
-          t.shadow.blur,
-          t.shadow.blur,
+          t.shadow.blur * 0.5,
+          t.shadow.blur * 0.5,
           Skia.Color(t.shadow.color),
           null,
         ),
       )
     }
-    canvas.drawText(t.text, tx, ty, textPaint, font)
-    if (t.underline) {
+    canvas.drawText(t.text, textX, textY, textPaint, font)
+
+    if (t.underline && t.text.length > 0) {
       const linePaint = Skia.Paint()
       linePaint.setColor(Skia.Color(t.fill))
       linePaint.setAlphaf(t.opacity / 100)
       linePaint.setStrokeWidth(Math.max(2, t.fontSize * 0.07))
-      const lineEnd = tx + Math.min(t.width, t.text.length * t.fontSize * 0.55)
-      canvas.drawLine(tx, ty + 4, lineEnd, ty + 4, linePaint)
+      canvas.drawLine(textX, textY + 4, textX + measuredW, textY + 4, linePaint)
     }
     canvas.restore()
   }
+}
+
+export function buildCompositionPicture(params: CompositionRenderParams): SkPicture {
+  const recorder = Skia.PictureRecorder()
+  const canvas = recorder.beginRecording(Skia.XYWHRect(0, 0, params.width, params.height))
+  drawCompositionOnCanvas(canvas, params)
+  return recorder.finishRecordingAsPicture()
+}
+
+type ExportParams = {
+  image: ImageState
+  adjustments: ImageAdjustments
+  filter: FilterSettings
+  frame: FrameSettings
+  shapes: ShapeObject[]
+  texts: TextObject[]
+  textGraphics?: TextGraphicObject[]
+  mosaicStrokes?: MosaicStroke[]
+  mosaicPattern?: MosaicPattern
+  mosaicIntensity?: number
+  format: ExportFormat
+}
+
+export async function exportFullResComposition({
+  image,
+  adjustments,
+  filter,
+  frame,
+  shapes,
+  texts,
+  textGraphics = [],
+  mosaicStrokes = [],
+  mosaicPattern = 'square',
+  mosaicIntensity = 50,
+  format,
+}: ExportParams): Promise<string | null> {
+  const data = await Skia.Data.fromURI(image.src)
+  const skImage = Skia.Image.MakeImageFromEncoded(data)
+  if (!skImage) return null
+
+  const surface = Skia.Surface.MakeOffscreen(image.width, image.height)
+  if (!surface) return null
+  const canvas = surface.getCanvas()
+  canvas.clear(Skia.Color('rgba(0,0,0,0)'))
+
+  drawCompositionOnCanvas(canvas, {
+    skImage,
+    width: image.width,
+    height: image.height,
+    adjustments,
+    filter,
+    frame,
+    shapes,
+    texts,
+    textGraphics,
+    mosaicStrokes,
+    mosaicPattern,
+    mosaicIntensity,
+    isComparing: false,
+  })
 
   const snapshot = surface.makeImageSnapshot()
-  const skFmt = format === 'jpeg' ? ImageFormat.JPEG : ImageFormat.PNG
+  const skFmt =
+    format === 'jpeg'
+      ? ImageFormat.JPEG
+      : format === 'webp'
+        ? ImageFormat.WEBP
+        : ImageFormat.PNG
   return snapshot.encodeToBase64(skFmt, 92)
+}
+
+export async function bakeEffectsToFile(
+  image: ImageState,
+  adjustments: ImageAdjustments,
+  filter: FilterSettings,
+  frame: FrameSettings,
+): Promise<ImageState | null> {
+  const data = await Skia.Data.fromURI(image.src)
+  const skImage = Skia.Image.MakeImageFromEncoded(data)
+  if (!skImage) return null
+
+  const surface = Skia.Surface.MakeOffscreen(image.width, image.height)
+  if (!surface) return null
+  const canvas = surface.getCanvas()
+  canvas.clear(Skia.Color('rgba(0,0,0,0)'))
+
+  drawCompositionOnCanvas(canvas, {
+    skImage,
+    width: image.width,
+    height: image.height,
+    adjustments,
+    filter,
+    frame,
+    shapes: [],
+    texts: [],
+    isComparing: false,
+  })
+
+  const snapshot = surface.makeImageSnapshot()
+  const base64 = snapshot.encodeToBase64(ImageFormat.PNG, 100)
+  const file = new File(Paths.cache, `pixora-baked-${Date.now()}.png`)
+  file.write(base64, { encoding: 'base64' })
+  return { src: file.uri, width: image.width, height: image.height }
 }
 
 export async function cropImageByShapeSkia(
@@ -298,6 +484,7 @@ export async function cropImageByShapeSkia(
   const surface = Skia.Surface.MakeOffscreen(outW, outH)
   if (!surface) return null
   const canvas = surface.getCanvas()
+  canvas.clear(Skia.Color('rgba(0,0,0,0)'))
 
   const svgPath = getCropShapeSvgPath(cropShape, 0, 0, outW, outH, cornerRadius)
   const skPath = Skia.Path.MakeFromSVGString(svgPath)

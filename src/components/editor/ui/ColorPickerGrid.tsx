@@ -22,6 +22,7 @@ const PRESET_COLORS = [
 type ColorPickerGridProps = {
   label?: string
   value: string
+  colors?: string[]
   allowTransparent?: boolean
   onChange: (color: string) => void
 }
@@ -29,6 +30,7 @@ type ColorPickerGridProps = {
 export function ColorPickerGrid({
   label,
   value,
+  colors = PRESET_COLORS,
   allowTransparent = false,
   onChange,
 }: ColorPickerGridProps) {
@@ -52,9 +54,14 @@ export function ColorPickerGrid({
             <Text className="text-[10px] font-bold text-slate-500">∅</Text>
           </Pressable>
         ) : null}
-        {PRESET_COLORS.map((color) => {
+        {colors.map((color) => {
           const selected = value.toLowerCase() === color.toLowerCase()
-          const isLight = color === '#ffffff' || color === '#f8fafc' || color === '#eab308'
+          const isLight =
+            color.toLowerCase() === '#ffffff' ||
+            color.toLowerCase() === '#f8fafc' ||
+            color.toLowerCase() === '#d1d5db' ||
+            color.toLowerCase() === '#eab308' ||
+            color.toLowerCase() === '#facc15'
           return (
             <Pressable
               key={color}

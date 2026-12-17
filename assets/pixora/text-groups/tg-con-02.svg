@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" width="340" height="220">
+  <g transform="translate(28, 66)">
+    <text x="0" y="24" font-family="Arial, sans-serif" font-weight="900" font-size="25" fill="#1e293b" letter-spacing="-0.5">Rebecca</text>
+    <text x="122" y="18" font-family="Arial, sans-serif" font-weight="800" font-size="10.5" fill="#059669">Manager</text>
+    <g font-family="Arial, sans-serif" font-size="7.5" fill="#64748b">
+      <text x="0" y="46">Mobile: 123-456-7890</text>
+      <text x="0" y="58">Address: 123 Anywhere St.</text>
+      <text x="156" y="46">Email: info@fotor.com</text>
+      <text x="156" y="58">Website: www.fotor.com</text>
+    </g>
+  </g>
+</svg>

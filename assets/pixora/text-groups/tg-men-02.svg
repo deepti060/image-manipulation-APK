@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" width="340" height="220">
+  <text x="170" y="42" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="18" fill="#1c1917" letter-spacing="1.5">Coffee Bar</text>
+  <line x1="115" y1="52" x2="225" y2="52" stroke="#b45309" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="11.5" fill="#1c1917">
+    
+        <text x="64" y="76" font-weight="600">Espresso</text>
+        <line x1="150" y1="73" x2="245" y2="73" stroke="#b45309" stroke-width="1" stroke-dasharray="2 3"/>
+        <text x="276" y="76" text-anchor="end" font-weight="800" fill="#b45309">$3</text>
+      
+        <text x="64" y="102" font-weight="600">Cortado</text>
+        <line x1="150" y1="99" x2="245" y2="99" stroke="#b45309" stroke-width="1" stroke-dasharray="2 3"/>
+        <text x="276" y="102" text-anchor="end" font-weight="800" fill="#b45309">$4</text>
+      
+        <text x="64" y="128" font-weight="600">Flat White</text>
+        <line x1="150" y1="125" x2="245" y2="125" stroke="#b45309" stroke-width="1" stroke-dasharray="2 3"/>
+        <text x="276" y="128" text-anchor="end" font-weight="800" fill="#b45309">$5</text>
+      
+        <text x="64" y="154" font-weight="600">Oat Latte</text>
+        <line x1="150" y1="151" x2="245" y2="151" stroke="#b45309" stroke-width="1" stroke-dasharray="2 3"/>
+        <text x="276" y="154" text-anchor="end" font-weight="800" fill="#b45309">$5</text>
+      
+  </g>
+  <text x="170" y="194" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="8.5" fill="#78716c" letter-spacing="2">SINGLE ORIGIN ROAST</text>
+</svg>

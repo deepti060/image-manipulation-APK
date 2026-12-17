@@ -1,8 +1,10 @@
 import { Link, usePathname, useRouter } from 'expo-router'
 import {
   CircleHelp,
+  Crown,
   FolderOpen,
   Home,
+  Layers,
   LayoutDashboard,
   LayoutGrid,
   LogIn,
@@ -14,7 +16,7 @@ import {
 } from 'lucide-react-native'
 import { useColorScheme } from 'nativewind'
 import React, { useState } from 'react'
-import { Modal, Pressable, Text, View } from 'react-native'
+import { Modal, Pressable, Text, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { BrandLogo } from '@/components/BrandLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
@@ -28,6 +30,8 @@ export function SiteHeader() {
   const signOut = useAuthStore((s) => s.signOut)
   const { colorScheme } = useColorScheme()
   const isDark = colorScheme === 'dark'
+  const { width } = useWindowDimensions()
+  const isNarrow = width < 390
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   const navigate = (href: '/' | '/dashboard' | '/editor' | '/login') => {
@@ -41,8 +45,8 @@ export function SiteHeader() {
         edges={['top']}
         className="border-b border-brand-100/80 bg-white/95 dark:border-slate-800 dark:bg-[#0b0d12]"
       >
-        <View className="flex-row items-center justify-between px-4 py-2.5">
-          <View className="flex-row items-center gap-2.5">
+        <View className="flex-row items-center justify-between px-3 py-2.5 sm:px-4">
+          <View className="flex-row items-center gap-2">
             <Pressable
               onPress={() => setDrawerOpen(true)}
               accessibilityLabel="Open navigation menu"
@@ -58,24 +62,28 @@ export function SiteHeader() {
                   <Text className="text-base font-extrabold tracking-tight text-ink dark:text-white">
                     {SITE_NAME}
                   </Text>
-                  <Text className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
-                    {SITE_TAGLINE}
-                  </Text>
+                  {!isNarrow ? (
+                    <Text className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                      {SITE_TAGLINE}
+                    </Text>
+                  ) : null}
                 </View>
               </Pressable>
             </Link>
           </View>
 
-          <View className="flex-row items-center gap-2">
+          <View className="flex-row items-center gap-1.5">
             {pathname !== '/dashboard' && (
               <Pressable
                 onPress={() => router.push('/dashboard')}
                 className="flex-row items-center gap-1 rounded-xl border border-brand-200 bg-brand-50 px-2.5 py-1.5 active:opacity-80 dark:border-slate-700 dark:bg-slate-800"
               >
                 <LayoutDashboard size={14} color={isDark ? '#6fd6c2' : '#02806a'} />
-                <Text className="text-xs font-semibold text-brand-700 dark:text-brand-300">
-                  Dashboard
-                </Text>
+                {!isNarrow ? (
+                  <Text className="text-xs font-semibold text-brand-700 dark:text-brand-300">
+                    Dashboard
+                  </Text>
+                ) : null}
               </Pressable>
             )}
 
@@ -132,8 +140,14 @@ export function SiteHeader() {
                   active: pathname === '/dashboard',
                 },
                 {
-                  label: 'All AI Tools',
+                  label: 'All Tools',
                   Icon: LayoutGrid,
+                  onPress: () => navigate('/'),
+                  active: false,
+                },
+                {
+                  label: 'Templates',
+                  Icon: Layers,
                   onPress: () => navigate('/'),
                   active: false,
                 },
@@ -181,6 +195,24 @@ export function SiteHeader() {
                   </Text>
                 </Pressable>
               ))}
+            </View>
+
+            <View className="mt-4 rounded-2xl border border-brand-100 bg-brand-50/80 p-3.5 text-center dark:border-brand-500/20 dark:bg-brand-950/30">
+              <View className="items-center">
+                <Crown size={22} color="#f59e0b" fill="#fcd34d" />
+                <Text className="mt-1.5 text-xs font-bold text-ink dark:text-white">
+                  Upgrade to Pro
+                </Text>
+                <Text className="mt-0.5 text-center text-[10px] text-slate-500 dark:text-slate-400">
+                  Unlock more features and higher limits.
+                </Text>
+                <Pressable
+                  onPress={() => navigate('/editor')}
+                  className="mt-2.5 w-full items-center rounded-lg bg-brand-600 py-2"
+                >
+                  <Text className="text-[11px] font-bold text-white">Go Premium</Text>
+                </Pressable>
+              </View>
             </View>
 
             <View className="mt-auto border-t border-slate-100 pt-4 dark:border-slate-800">

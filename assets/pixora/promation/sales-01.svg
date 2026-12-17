@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210">
+  <defs>
+    <linearGradient id="g_sales-01" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4c4c"/>
+      <stop offset="100%" stop-color="#b60000"/>
+    </linearGradient>
+  </defs>
+  <path d="M48 44 H82 L104 140 H230 L248 62 H90" fill="none" stroke="url(#g_sales-01)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="94,65 242,65 227,130 106,130" fill="url(#g_sales-01)"/>
+  <circle cx="126" cy="170" r="17" fill="url(#g_sales-01)"/>
+  <circle cx="212" cy="170" r="17" fill="url(#g_sales-01)"/>
+  <text x="168" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="30" fill="#ffffff" text-decoration="underline">SALE</text>
+</svg>

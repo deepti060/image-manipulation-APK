@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210">
+  <g transform="rotate(-6 160 105)">
+    <path d="M40 60 L75 60 L275 60 L275 150 L75 150 L40 105 Z" fill="#ea580c" rx="8"/>
+    <circle cx="65" cy="105" r="9" fill="#ffffff"/>
+    <rect x="88" y="70" width="175" height="70" fill="none" stroke="#fef08a" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="175" y="104" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="22" fill="#ffffff">CLEARANCE</text>
+    <text x="175" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#fef08a">UP TO 70%</text>
+  </g>
+</svg>
